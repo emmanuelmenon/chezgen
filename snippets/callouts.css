@@ -1,0 +1,77 @@
+/* @metadata
+description: Custom callouts with Lucide icons
+author: Emmanuel Menon
+version: 1.6.0
+license: MIT
+*/
+
+body:not(.chz-no-callouts) {
+    .callout[data-callout="metadata" i] {
+        --callout-color: var(--text-muted);
+        --callout-icon: lucide-tags;
+    }
+
+    .callout[data-callout="index" i] {
+        --callout-color: var(--color-orange);
+        --callout-icon: lucide-folder-tree;
+    }
+
+    .callout[data-callout="files" i] {
+        --callout-color: var(--color-yellow);
+        --callout-icon: lucide-files;
+    }
+
+    .callout[data-callout="tasks" i] {
+        --callout-color: var(--color-green);
+        --callout-icon: lucide-list-todo;
+    }
+
+    .callout[data-callout="links" i] {
+        --callout-color: var(--color-blue);
+        --callout-icon: lucide-link;
+    }
+
+    :is(
+        .callout[data-callout="metadata" i],
+        .callout[data-callout="files" i],
+        .callout[data-callout="index" i],
+        .callout[data-callout="tasks" i],
+        .callout[data-callout="links" i]
+    ) {
+        border-color: var(--callout-color);
+    }
+
+    :is(
+        .callout[data-callout="metadata" i],
+        .callout[data-callout="files" i],
+        .callout[data-callout="index" i],
+        .callout[data-callout="tasks" i],
+        .callout[data-callout="links" i]
+    ) > .callout-title {
+        color: var(--callout-color);
+    }
+
+    :is(
+        .callout[data-callout="metadata" i],
+        .callout[data-callout="files" i],
+        .callout[data-callout="index" i],
+        .callout[data-callout="tasks" i],
+        .callout[data-callout="links" i]
+    ) > .callout-title .callout-icon {
+        color: var(--callout-color);
+    }
+
+    /* Summary uses accent colour */
+    .callout[data-callout="summary" i] {
+        --callout-icon: lucide-scroll-text;
+    }
+
+    .callout[data-callout="summary" i] {
+        border-color: var(--color-accent);
+    }
+
+    .callout[data-callout="summary" i] > .callout-title,
+    .callout[data-callout="summary" i] > .callout-title .callout-icon {
+        color: var(--color-accent);
+    }
+}

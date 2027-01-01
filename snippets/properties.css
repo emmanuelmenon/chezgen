@@ -1,0 +1,8 @@
+/* Properties use the monospace (code) font */
+.metadata-container {
+    --font-interface: var(--font-monospace);
+    font-family: var(--font-monospace);
+}
+.metadata-container :is(input, button, textarea, .metadata-input-longtext, .multi-select-input) {
+    font-family: var(--font-monospace);
+}

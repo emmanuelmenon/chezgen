@@ -1,0 +1,273 @@
+/*------- Extended Typography Styles (reduced) --------
+SPDX-License-Identifier: MIT
+
+Original work Copyright (C) 2025 Avyrra
+Revisions and extensions to the original snippet.
+Values come from the chezmoi design data; only the switches remain.
+*/
+
+/* @settings
+name: Extended Typography Styles
+id: extended-typography-styles
+settings:
+-
+    id: ets-h-headings
+    title: Headings
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-heading-leading-taper-toggle
+    title: Tighten leading on larger headings
+    type: class-toggle
+    default: true
+-
+    id: ets-heading-spacing-toggle
+    title: Apply heading spacing
+    type: class-toggle
+    default: true
+-
+    id: ets-balance-headings-toggle
+    title: Balance headings and titles
+    type: class-toggle
+    default: true
+-
+    id: ets-h-type
+    title: Type features
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-table-tabular-toggle
+    title: Tabular lining figures in tables
+    type: class-toggle
+    default: true
+-
+    id: ets-callout-title-toggle
+    title: Callout titles use the bold weight
+    type: class-toggle
+    default: true
+-
+    id: ets-slashed-zero-toggle
+    title: Slashed zero
+    type: class-toggle
+-
+    id: ets-disable-ligatures-toggle
+    title: Disable ligatures and contextual alternates
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-body-small-caps-toggle
+    title: Small caps in body text
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-inline-title-small-caps-toggle
+    title: Small caps in the inline title
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-header-small-caps-toggle
+    title: Small caps in headings
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-h-colours
+    title: Colours
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-bold-color-decorations-toggle
+    title: Bold colour
+    type: class-toggle
+-
+    id: ets-italics-color-decorations-toggle
+    title: Italics colour
+    type: class-toggle
+-
+    id: ets-highlight-color-decorations-toggle
+    title: Highlight colour
+    type: class-toggle
+-
+    id: ets-strikethrough-color-decorations-toggle
+    title: Strikethrough colour
+    type: class-toggle
+-
+    id: ets-h-other
+    title: Links, highlights and wrapping
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-link-underline-select
+    title: Link underline
+    type: class-select
+    allowEmpty: false
+    default: ets-links-default
+    options:
+        -
+            label: Theme default
+            value: ets-links-default
+        -
+            label: On hover only (weaker accessibility)
+            value: ets-links-hover
+        -
+            label: Never (weaker accessibility)
+            value: ets-links-none
+-
+    id: ets-link-polish-toggle
+    title: Refine link underlines
+    type: class-toggle
+    default: true
+-
+    id: ets-highlight-shape-toggle
+    title: Pad highlights
+    type: class-toggle
+-
+    id: ets-pretty-paragraphs-toggle
+    title: Avoid orphans in paragraphs
+    type: class-toggle
+-
+    id: ets-wrap-editor-toggle
+    title: Apply wrapping in the editor too
+    type: class-toggle
+-
+    id: ets-text-rendering-toggle
+    title: Optimise text rendering
+    type: class-toggle
+*/
+
+.theme-light {
+    --ets-bold-color: {{ .light.palette.tx_bold }};
+    --ets-italics-color: {{ .light.palette.tx_italic }};
+    --ets-highlight-color: {{ includeTemplate "convert" (list "rgba" .light.palette.tx_highlight .t.alpha.selection) }};
+    --ets-strikethrough-color: {{ .light.palette.tx_strikethrough }};
+}
+.theme-dark {
+    --ets-bold-color: {{ .dark.palette.tx_bold }};
+    --ets-italics-color: {{ .dark.palette.tx_italic }};
+    --ets-highlight-color: {{ includeTemplate "convert" (list "rgba" .dark.palette.tx_highlight .t.alpha.selection) }};
+    --ets-strikethrough-color: {{ .dark.palette.tx_strikethrough }};
+}
+
+/* == Text == */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+    font-variant-numeric: var(--ets-zero, normal);
+    font-variant-ligatures: var(--ets-lig, normal);
+}
+.markdown-rendered :is(code, pre, kbd, samp, tt),
+.markdown-source-view.mod-cm6 :is(.cm-inline-code, .HyperMD-codeblock, .cm-hmd-codeblock) {
+    letter-spacing: normal;
+    font-variant-numeric: normal;
+    font-variant-caps: normal;
+}
+body.ets-slashed-zero-toggle { --ets-zero: slashed-zero; }
+body.ets-disable-ligatures-toggle { --ets-lig: none; }
+body.ets-table-tabular-toggle .markdown-rendered table,
+body.ets-table-tabular-toggle .markdown-source-view.mod-cm6 .cm-table-widget table {
+    font-variant-numeric: lining-nums tabular-nums var(--ets-zero, );
+}
+body.ets-callout-title-toggle .markdown-rendered .callout-title-inner {
+    font-weight: var(--bold-weight);
+}
+
+/* == Headings (sizes, fonts and weights come from the theme variables) == */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-header {
+    letter-spacing: {{ .t.tracking.heading }}em;
+}
+.inline-title { letter-spacing: {{ .t.tracking.display }}em; }
+
+/* Bold inside a heading stays heavier than the heading */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) :is(strong, b),
+.markdown-source-view.mod-cm6 .HyperMD-header :is(.cm-strong, .cm-formatting-strong) {
+    font-weight: var(--font-extrabold);
+}
+
+body.ets-heading-leading-taper-toggle {
+{{- range $i, $h := list "h1" "h2" "h3" "h4" }}
+    --{{ $h }}-line-height: max(1.05, calc({{ if lt $i 2 }}{{ $.t.leading.heading }}{{ else }}{{ $.t.leading.ui }}{{ end }} - 0.12 * ({{ divf (index $.t.tx_header $h) $.t.tx_body.m | printf "%.4f" }} - 1)));
+{{- end }}
+}
+
+body.ets-heading-spacing-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: {{ .t.text.margin.top }}em {{ .t.text.margin.bottom }}em;
+}
+body.ets-heading-spacing-toggle .markdown-preview-section > div:first-child > :is(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 0;
+}
+{{- range $h := list "h1" "h2" "h3" "h4" "h5" "h6" }}
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-{{ trimPrefix "h" $h }} { --ets-h-size: var(--{{ $h }}-size); }
+{{- end }}
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    /* multiples of the heading's size, measured on the line */
+    padding-block-start: calc({{ .t.text.margin.top }} * var(--ets-h-size, 1em));
+    padding-block-end: calc({{ .t.text.margin.bottom }} * var(--ets-h-size, 1em));
+}
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header:first-child {
+    padding-block-start: 0;
+}
+
+/* == Small caps (only with true small-cap glyphs) == */
+body.ets-body-small-caps-toggle .markdown-rendered :is(p, li, td, th, dt, dd, figcaption, .callout-title-inner),
+body.ets-body-small-caps-toggle .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header),
+body.ets-inline-title-small-caps-toggle .inline-title,
+body.ets-header-small-caps-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+body.ets-header-small-caps-toggle .markdown-source-view.mod-cm6 .cm-header {
+    font-variant-caps: small-caps;
+    font-synthesis-small-caps: none;
+    letter-spacing: {{ .t.tracking.caps }}em;
+}
+
+/* == Colours == */
+body.ets-bold-color-decorations-toggle { --bold-color: var(--ets-bold-color); }
+body.ets-italics-color-decorations-toggle { --italic-color: var(--ets-italics-color); }
+body.ets-highlight-color-decorations-toggle { --text-highlight-bg: var(--ets-highlight-color); }
+body.ets-strikethrough-color-decorations-toggle :is(s, del, .cm-strikethrough) {
+    color: var(--ets-strikethrough-color);
+    text-decoration: line-through var(--ets-strikethrough-color);
+}
+
+/* == Links == */
+body.ets-links-hover {
+    --link-decoration: none;
+    --link-external-decoration: none;
+    --link-decoration-hover: underline;
+    --link-external-decoration-hover: underline;
+}
+body.ets-links-none {
+    --link-decoration: none;
+    --link-external-decoration: none;
+    --link-decoration-hover: none;
+    --link-external-decoration-hover: none;
+}
+body.ets-link-polish-toggle :is(.markdown-rendered a, .cm-s-obsidian a, .cm-link, .cm-url, .cm-hmd-internal-link, .cm-underline) {
+    text-underline-offset: 0.15em;
+    text-decoration-skip-ink: auto;
+}
+
+/* == Highlight shape == */
+body.ets-highlight-shape-toggle :is(span.cm-highlight:not(.cm-formatting), mark) {
+    padding: {{ index .t.space "3xs" }}px;
+    border-radius: {{ .t.border.radius }}px;
+    box-decoration-break: clone;
+}
+
+/* == Wrapping == */
+body.ets-balance-headings-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+body.ets-balance-headings-toggle .inline-title,
+body.ets-balance-headings-toggle.ets-wrap-editor-toggle .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    text-wrap: balance;
+}
+body.ets-pretty-paragraphs-toggle .markdown-rendered :is(p, li),
+body.ets-pretty-paragraphs-toggle.ets-wrap-editor-toggle .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock) {
+    text-wrap: pretty;
+}
+
+/* == Rendering == */
+body.ets-text-rendering-toggle :is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-content, .inline-title) {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}

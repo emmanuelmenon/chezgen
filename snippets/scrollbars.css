@@ -1,0 +1,4 @@
+/* Hide every scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,786 @@
+/* @metadata
+Description: Capsule styling for Dataview inline fields and Tasks emoji-format components, with Lucide icons.
+author: Emmanuel Menon
+version: 1.1.0
+license: MIT
+*/
+
+/* ==========================================================================
+   Contents
+   1. Tokens          palette aliases and capsule metrics (the tuning knobs)
+   2. Icons           Lucide SVG masks, one custom property each
+   3. Capsule base    one shell shared by Dataview fields, Tasks spans, buttons
+   4. Per-kind layout Dataview fields / Tasks spans / Tasks buttons
+   5. Field map       tone + icon + key/unit/prefix per field name
+   6. Capsule groups  opt-in segmented capsules (cssclasses: capsule-groups)
+   7. Tags            tags sharing a line with a field
+   Tiers: meta = ghost (time, tags) | value = tinted by category | subject = solid accent (exercise)
+
+   Requires Chromium 120+ (Obsidian 1.5+): CSS nesting, :has(), color-mix(),
+   unprefixed mask. text-box trimming is progressive enhancement (@supports).
+   ========================================================================== */
+
+/* == 1. TOKENS == */
+
+body {
+    /* = Roles: aliases for Obsidian variables = */
+    --role-on-surface: var(--text-normal);
+    --role-on-surface-variant: var(--text-muted);
+    --role-primary: var(--interactive-accent);
+    --role-on-primary: var(--text-on-accent);
+
+    /* = Hues = */
+    --tone-red: var(--color-red);
+    --tone-orange: var(--color-orange);
+    --tone-yellow: var(--color-yellow);
+    --tone-green: var(--color-green);
+    --tone-cyan: var(--color-cyan);
+    --tone-blue: var(--color-blue);
+    --tone-purple: var(--color-purple);
+    --tone-pink: var(--color-pink);
+
+    /* = Metrics =
+       Optional colour overrides, deliberately left undefined. Set them here
+       only to force a colour on every capsule:
+         --capsule-fill  --capsule-border  --capsule-foreground  --capsule-icon-color */
+    --capsule-font-size: {{ .t.tx_body.xs }}px;
+    --capsule-font-weight: {{ .t.font_weight.normal }};
+    --capsule-height: {{ .t.size.m }}px;
+    --capsule-radius: {{ .t.border.radius }}px; /* follows border.radius */
+    --capsule-padding: {{ .t.space.xs }}px;
+    --capsule-gap: {{ index .t.space "2xs" }}px; /* icon / key / value spacing */
+    --capsule-border-width: {{ .t.stroke.default }}px; /* 0px removes the outline */
+    --capsule-opacity: {{ .t.alpha.text }}; /* background only */
+    --capsule-lift: {{ .t.stroke.default }}px; /* nudge up; 0 = pure shared baseline */
+    --capsule-icon-size: {{ .t.size.xs }}px; /* not --icon-size: Obsidian owns that name */
+    --capsule-hover-mix: {{ includeTemplate "convert" (list "pct" .t.alpha.pressed) }}; /* 0% disables the hover tint */
+    --capsule-group-pull: -3px; /* seam width for capsule groups */
+
+    --capsule-neutral-fill-mix: {{ includeTemplate "convert" (list "pct" .t.alpha.hover) }};
+    --capsule-neutral-border-mix: {{ includeTemplate "convert" (list "pct" .t.alpha.selection) }};
+
+    --tone-fill-mix: {{ includeTemplate "convert" (list "pct" .t.alpha.active) }};
+    --tone-fg-mix: {{ includeTemplate "convert" (list "pct" .t.alpha.muted) }};
+    --tone-border-mix: {{ includeTemplate "convert" (list "pct" .t.alpha.disabled) }};
+}
+
+/* == 2. ICONS (Lucide, as SVG masks) ==
+   Stroke colour is irrelevant: only the alpha channel is used as a mask. */
+
+body {
+    --i-ban: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m4.9 4.9 14.2 14.2'/></svg>");
+    --i-barbell: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z'/><path d='m2.5 21.5 1.4-1.4'/><path d='m20.1 3.9 1.4-1.4'/><path d='M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z'/><path d='m9.6 14.4 4.8-4.8'/></svg>");
+    --i-calendar: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/></svg>");
+    --i-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>");
+    --i-chevron-down: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    --i-chevron-up: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m18 15-6-6-6 6'/></svg>");
+    --i-chevrons-down: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m7 6 5 5 5-5'/><path d='m7 13 5 5 5-5'/></svg>");
+    --i-chevrons-up: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m17 11-5-5-5 5'/><path d='m17 18-5-5-5 5'/></svg>");
+    --i-cigarette: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M17 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h14'/><path d='M18 8c0-2.5-2-2.5-2-5'/><path d='M21 16a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/><path d='M22 8c0-2.5-2-2.5-2-5'/><path d='M7 12v4'/></svg>");
+    --i-circle-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m9 12 2 2 4-4'/></svg>");
+    --i-circle-x: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m15 9-6 6'/><path d='m9 9 6 6'/></svg>");
+    --i-clock: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>");
+    --i-drop: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/></svg>");
+    --i-equal: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><line x1='5' x2='19' y1='9' y2='9'/><line x1='5' x2='19' y1='15' y2='15'/></svg>");
+    --i-fast-forward: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><polygon points='13 19 22 12 13 5 13 19'/><polygon points='2 19 11 12 2 5 2 19'/></svg>");
+    --i-fire: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg>");
+    --i-flag: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/><line x1='4' x2='4' y1='22' y2='15'/></svg>");
+    --i-fork-knife: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2'/><path d='M7 2v20'/><path d='M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7'/></svg>");
+    --i-gauge: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m12 14 4-4'/><path d='M3.34 19a10 10 0 1 1 17.32 0'/></svg>");
+    --i-hash: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><line x1='4' x2='20' y1='9' y2='9'/><line x1='4' x2='20' y1='15' y2='15'/><line x1='10' x2='8' y1='3' y2='21'/><line x1='16' x2='14' y1='3' y2='21'/></svg>");
+    --i-hourglass: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22h14'/><path d='M5 2h14'/><path d='M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22'/><path d='M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'/></svg>");
+    --i-leaf: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/><path d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/></svg>");
+    --i-lightning: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'/></svg>");
+    --i-map-pin: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/><circle cx='12' cy='10' r='3'/></svg>");
+    --i-martini: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M8 22h8'/><path d='M12 11v11'/><path d='m19 3-7 8-7-8Z'/></svg>");
+    --i-mountains: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m8 3 4 8 5-5 5 15H2L8 3z'/></svg>");
+    --i-pill: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z'/><path d='m8.5 8.5 7 7'/></svg>");
+    --i-plane-takeoff: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M2 22h20'/><path d='M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z'/></svg>");
+    --i-plus: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='M12 5v14'/></svg>");
+    --i-repeat: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='m17 2 4 4-4 4'/><path d='M3 11v-1a4 4 0 0 1 4-4h14'/><path d='m7 22-4-4 4-4'/><path d='M21 13v1a4 4 0 0 1-4 4H3'/></svg>");
+    --i-scales: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18'/><path d='m19 8 3 8a5 5 0 0 1-6 0zV7'/><path d='M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1'/><path d='m5 8 3 8a5 5 0 0 1-6 0zV7'/><path d='M7 21h10'/></svg>");
+    --i-square-pen: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/><path d='M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z'/></svg>");
+    --i-stack: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/><path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/><path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/></svg>");
+    --i-star: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/></svg>");
+    --i-timer: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/></svg>");
+    --i-trend-up: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='{{ .t.stroke.emphasis }}' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 7 13.5 15.5 8.5 10.5 2 17'/><polyline points='16 7 22 7 22 13'/></svg>");
+}
+
+body:not(.chz-no-capsules) {
+    /* == 3. CAPSULE BASE ==
+       One shell for Dataview inline fields, Tasks emoji-format spans and the Tasks
+       edit/postpone buttons. Per-element hooks (set by the field map or the
+       per-kind rules below, never here):
+         --cap-tone                        accent hue for fill, text, border and icon
+         --cap-fill / --cap-fg / --cap-border   hard colour overrides
+         --cap-icon + --cap-icon-display: block   show an icon
+         --cap-icon-color                  icon colour override
+         --cap-key: none                   hide the Dataview key
+         --cap-prefix / --cap-unit         text before / after the value
+         --cap-font-size                   font-size override (0 hides raw text) */
+
+    :is(.markdown-rendered, .markdown-source-view) span.dataview.inline-field,
+    .task-due,
+    .task-scheduled,
+    .task-start,
+    .task-created,
+    .task-done,
+    .task-cancelled,
+    .task-recurring,
+    .task-priority,
+    .task-on-completion,
+    .task-onCompletion,
+    .task-id,
+    .task-blocked-by,
+    .task-depends-on,
+    .task-dependsOn,
+    a.tasks-edit,
+    a.tasks-postpone {
+        --c-neutral-fill: var(
+            --capsule-fill,
+            color-mix(
+                in srgb,
+                var(--role-on-surface) var(--capsule-neutral-fill-mix),
+                var(--background-primary)
+            )
+        );
+        --c-neutral-border: var(
+            --capsule-border,
+            color-mix(
+                in srgb,
+                var(--role-on-surface) var(--capsule-neutral-border-mix),
+                var(--background-primary)
+            )
+        );
+        --c-neutral-fg: var(--capsule-foreground, var(--role-on-surface));
+
+        --c-fill: var(
+            --cap-fill,
+            color-mix(
+                in srgb,
+                var(--cap-tone, var(--c-neutral-fill)) var(--tone-fill-mix),
+                var(--c-neutral-fill)
+            )
+        );
+        --c-fg: var(
+            --cap-fg,
+            color-mix(
+                in srgb,
+                var(--cap-tone, var(--c-neutral-fg)) var(--tone-fg-mix),
+                var(--c-neutral-fg)
+            )
+        );
+        --c-border: var(
+            --cap-border,
+            color-mix(
+                in srgb,
+                var(--cap-tone, var(--c-neutral-border)) var(--tone-border-mix),
+                var(--c-neutral-border)
+            )
+        );
+
+        box-sizing: border-box;
+        height: var(--capsule-height);
+        translate: 0 calc(-1 * var(--capsule-lift));
+        white-space: nowrap;
+        font-family: var(--font-monospace);
+        font-size: var(--cap-font-size, var(--capsule-font-size));
+        font-weight: var(--capsule-font-weight);
+        font-synthesis: none;
+        font-variant-numeric: tabular-nums;
+        color: var(--c-fg);
+        background-color: color-mix(
+            in srgb,
+            var(--c-fill) calc(var(--capsule-opacity) * 100%),
+            transparent
+        );
+        border: var(--capsule-border-width) solid var(--c-border);
+        border-radius: var(--capsule-radius);
+        box-shadow: inset 0 0 0 100vmax transparent;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: box-shadow var(--anim-duration-fast) var(--anim-motion-smooth);
+        }
+
+        /* Icon slot: a Lucide SVG used as a mask, painted in the icon colour.
+           Hidden unless the element sets --cap-icon-display: block. */
+        &::before {
+            content: "";
+            display: var(--cap-icon-display, none);
+            width: var(--capsule-icon-size);
+            height: var(--capsule-icon-size);
+            background-color: var(
+                --cap-icon-color,
+                var(--cap-tone, var(--capsule-icon-color, var(--role-on-surface-variant)))
+            );
+            mask: var(--cap-icon) center / contain no-repeat;
+        }
+
+        &:hover {
+            box-shadow: inset 0 0 0 100vmax
+                color-mix(in srgb, var(--c-fg) var(--capsule-hover-mix), transparent);
+        }
+    }
+
+    /* == 4. PER-KIND LAYOUT ==
+       These rules set layout only; the shell above owns every paint property, so
+       there is no specificity contest between the two. */
+
+    /* -- Dataview inline fields (flex row: icon, key, value) -- */
+
+    :is(.markdown-rendered, .markdown-source-view) span.dataview.inline-field {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--capsule-gap);
+        max-width: 100%;
+        padding: 0 var(--capsule-padding);
+        vertical-align: middle;
+        line-height: 1;
+
+        &::before {
+            flex: none;
+        }
+
+        & > .dataview.inline-field-key {
+            display: var(--cap-key, inline);
+            margin: 0;
+            padding: 0;
+            background: none;
+            font: inherit;
+            color: color-mix(in srgb, var(--c-fg) 70%, transparent);
+        }
+
+        & > :is(.dataview.inline-field-value, .dataview.inline-field-standalone-value) {
+            min-width: 0;
+            /* Vertical padding offset by negative margin keeps descenders from
+               being clipped by overflow: hidden without changing the layout. */
+            margin: -0.25em 0;
+            padding: 0.25em 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: none;
+            font: inherit;
+            color: inherit;
+
+            &::before {
+                content: var(--cap-prefix, none);
+                margin-right: 0.3em;
+                opacity: 0.72;
+            }
+
+            &::after {
+                content: var(--cap-unit, none);
+                margin-left: 0.25em;
+                opacity: 0.72;
+            }
+        }
+
+        & a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Optical vertical centring: trim the text box to cap height. */
+        @supports (text-box: trim-both cap alphabetic) and (margin: 1cap) {
+            --cap-offset: calc(
+                (var(--capsule-height) - 2 * var(--capsule-border-width) - 1cap) / 2
+            );
+            align-items: baseline;
+            vertical-align: baseline;
+
+            &::before {
+                align-self: center;
+            }
+
+            & > :is(
+                .dataview.inline-field-key,
+                .dataview.inline-field-value,
+                .dataview.inline-field-standalone-value
+            ) {
+                text-box: trim-both cap alphabetic;
+                margin-block: calc(var(--cap-offset) - 0.15em) -0.25em;
+                padding-block: 0.15em 0.25em;
+            }
+        }
+    }
+
+    /* -- Tasks plugin, emoji format (icon sits in the left padding) -- */
+
+    :is(
+        .task-due,
+        .task-scheduled,
+        .task-start,
+        .task-created,
+        .task-done,
+        .task-cancelled,
+        .task-recurring,
+        .task-priority,
+        .task-on-completion,
+        .task-onCompletion,
+        .task-id,
+        .task-blocked-by,
+        .task-depends-on,
+        .task-dependsOn
+    ) {
+        position: relative;
+        display: inline-block;
+        margin-left: var(--capsule-gap);
+        /* -1ch cancels the space after the hidden emoji */
+        padding: 0 var(--capsule-padding) 0
+            calc(var(--capsule-padding) + var(--capsule-icon-size) + var(--capsule-gap) - 1ch);
+        line-height: calc(var(--capsule-height) - 2 * var(--capsule-border-width));
+        vertical-align: middle;
+
+        /* Hide the leading emoji; the icon replaces it. */
+        &::first-letter {
+            font-size: 0;
+        }
+
+        &::before {
+            position: absolute;
+            left: var(--capsule-padding);
+            top: 50%;
+            translate: 0 -50%;
+        }
+    }
+
+    /* Priority has no text after the emoji: keep the capsule symmetric. It always
+       has an icon, so it opts in here rather than in the field map. */
+    .task-priority {
+        --cap-icon-display: block;
+        padding-left: calc(var(--capsule-padding) + var(--capsule-icon-size));
+    }
+
+    /* -- Tasks plugin edit / postpone buttons: ghost icon capsules -- */
+
+    a.tasks-edit,
+    a.tasks-postpone {
+        --cap-fill: transparent;
+        --cap-fg: var(--role-on-surface-variant);
+        --cap-font-size: 0; /* hides the raw emoji; the icon replaces it */
+        --cap-icon-display: block;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--capsule-height);
+        margin-left: var(--capsule-gap);
+        vertical-align: middle;
+    }
+
+    a.tasks-edit {
+        --cap-icon: var(--i-square-pen);
+    }
+
+    a.tasks-postpone {
+        --cap-icon: var(--i-fast-forward);
+    }
+
+    /* == 5. FIELD MAP ==
+       Unlisted fields render as a neutral key/value capsule. Dataview matching is
+       case-insensitive; suffix rules ($=) also catch prefixed names (energy-kcal,
+       weight-kg). No two Dataview rules below can match the same key, so source
+       order does not matter. Selectors are `:has(> [data-dv-key])` on the capsule.
+       Tasks span classes ride along where the meaning is identical (those
+       selectors ignore --cap-key, which only Dataview fields use). */
+
+    /* -- Task fields: Tasks emoji format and Dataview format -- */
+
+    .task-due,
+    .dataview.inline-field:has(> [data-dv-key="due" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-calendar);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-scheduled,
+    .dataview.inline-field:has(> [data-dv-key="scheduled" i]) {
+        --cap-tone: var(--tone-orange);
+        --cap-icon: var(--i-hourglass);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-start,
+    .dataview.inline-field:has(> [data-dv-key="start" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-plane-takeoff);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-created,
+    .dataview.inline-field:has(> [data-dv-key="created" i]) {
+        --cap-icon: var(--i-plus);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-done,
+    .dataview.inline-field:has(> [data-dv-key="completion" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-circle-check);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-cancelled,
+    .dataview.inline-field:has(> [data-dv-key="cancelled" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-circle-x);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-recurring,
+    .dataview.inline-field:has(> [data-dv-key="repeat" i]) {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-repeat);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-on-completion,
+    .task-onCompletion,
+    .dataview.inline-field:has(> [data-dv-key="onCompletion" i]) {
+        --cap-icon: var(--i-flag);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-id,
+    .dataview.inline-field:has(> [data-dv-key="id" i]) {
+        --cap-icon: var(--i-hash);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-blocked-by,
+    .task-depends-on,
+    .task-dependsOn,
+    .dataview.inline-field:has(> [data-dv-key="dependsOn" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-ban);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* Tasks priority levels (emoji format only; icon display set in section 4) */
+    .task-priority[data-task-priority="highest"] {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-chevrons-up);
+    }
+    .task-priority[data-task-priority="high"] {
+        --cap-tone: var(--tone-orange);
+        --cap-icon: var(--i-chevron-up);
+    }
+    .task-priority[data-task-priority="medium"] {
+        --cap-tone: var(--tone-yellow);
+        --cap-icon: var(--i-equal);
+    }
+    .task-priority[data-task-priority="low"] {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-chevron-down);
+    }
+    .task-priority[data-task-priority="lowest"] {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-chevrons-down);
+    }
+
+    /* Dataview-format priority (single value, no levels) */
+    .dataview.inline-field:has(> [data-dv-key="priority" i]) {
+        --cap-tone: var(--tone-yellow);
+        --cap-icon: var(--i-chevrons-up);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Time (meta tier) -- */
+
+    .dataview.inline-field:has(> [data-dv-key="time" i]) {
+        --cap-fill: transparent;
+        --cap-fg: var(--role-on-surface-variant);
+        --cap-icon: var(--i-clock);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="completed" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-check);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Liquids and food -- */
+
+    .dataview.inline-field:has(> [data-dv-key="serving-ml" i]) {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-drop);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "ml";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="serving-g" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-fork-knife);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "g";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="serving" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-fork-knife);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-prefix: "×";
+    }
+
+    /* -- Meds -- */
+
+    .dataview.inline-field:has(> [data-dv-key="serving-tablets" i]) {
+        --cap-tone: var(--tone-pink);
+        --cap-icon: var(--i-pill);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "tabs";
+    }
+
+    .dataview.inline-field:has(
+            > :is([data-dv-key$="-sulfate-mg" i], [data-dv-key$="-dimesilate-mg" i])
+        ) {
+        --cap-tone: var(--tone-pink);
+        --cap-icon: var(--i-pill);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "mg";
+    }
+
+    /* -- Vices -- */
+
+    .dataview.inline-field:has(> [data-dv-key="caffeine-mg" i]) {
+        --cap-tone: var(--tone-orange);
+        --cap-icon: var(--i-lightning);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "mg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="nicotine-mg" i]) {
+        --cap-tone: var(--tone-cyan);
+        --cap-icon: var(--i-cigarette);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "mg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="marijuana-g" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-leaf);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "g";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="alcohol-g" i]) {
+        --cap-tone: var(--tone-purple);
+        --cap-icon: var(--i-martini);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "g";
+    }
+
+    /* -- Rating (1 to 7) -- */
+
+    .dataview.inline-field:has(> [data-dv-key="rating-internal" i]) {
+        --cap-tone: var(--tone-yellow);
+        --cap-icon: var(--i-star);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "/7";
+    }
+
+    /* -- Energy -- */
+
+    .dataview.inline-field:has(> [data-dv-key$="-kcal" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-fire);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "kcal";
+    }
+
+    /* -- Exercise name (subject tier) -- */
+
+    .dataview.inline-field:has(> [data-dv-key="exercise" i]) {
+        --cap-fill: var(--role-primary);
+        --cap-fg: var(--role-on-primary);
+        --cap-border: transparent;
+        --cap-icon-color: var(--role-on-primary);
+        --cap-icon: var(--i-barbell);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Workout metrics -- */
+
+    .dataview.inline-field:has(> [data-dv-key$="time-spent" i]) {
+        --cap-icon: var(--i-timer);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="-km" i]) {
+        --cap-icon: var(--i-map-pin);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "km";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="-kmh" i]) {
+        --cap-icon: var(--i-gauge);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "km/h";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="incline" i]) {
+        --cap-icon: var(--i-trend-up);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="terrain" i]) {
+        --cap-icon: var(--i-mountains);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Strength metrics -- */
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-sets" i]) {
+        --cap-icon: var(--i-stack);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "sets";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="reps" i]) {
+        --cap-icon: var(--i-repeat);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "reps";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-reps-avg" i]) {
+        --cap-icon: var(--i-repeat);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-prefix: "avg";
+        --cap-unit: "reps";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="-kg" i]) {
+        --cap-icon: var(--i-scales);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "kg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-weight-avg" i]) {
+        --cap-icon: var(--i-scales);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-prefix: "avg";
+        --cap-unit: "kg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="rir" i]) {
+        --cap-key: none;
+        --cap-prefix: "RiR";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-rir-avg" i]) {
+        --cap-key: none;
+        --cap-prefix: "avg RiR";
+    }
+
+    /* == 6. CAPSULE GROUPS (opt-in) ==
+       Add `cssclasses: capsule-groups` to a note to fuse adjacent fields into one
+       segmented capsule. A link, tag or <br> between fields breaks the run.
+       .cm-widgetBuffer is the spacer Live Preview inserts between widgets. */
+
+    :is(.markdown-rendered, .markdown-source-view).capsule-groups
+        span.dataview.inline-field {
+        /* Followed by another field: square off the right edge. */
+        &:has(
+            + span.dataview.inline-field,
+            + .cm-widgetBuffer + span.dataview.inline-field
+        ) {
+            border-right-width: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        /* Preceded by another field: pull in and square off the left edge. */
+        & + span.dataview.inline-field,
+        & + .cm-widgetBuffer + span.dataview.inline-field {
+            margin-left: var(--capsule-group-pull);
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+
+    /* == 7. TAGS ON FIELD LINES ==
+       Tags sharing a line with an inline field match the ghost (meta) capsule. */
+
+    :is(p, li):has(> span.dataview.inline-field) > a.tag,
+    .markdown-source-view .cm-line:has(span.dataview.inline-field) .cm-hashtag {
+        --tag-size: var(--capsule-font-size);
+        --tag-weight: var(--capsule-font-weight);
+        --tag-radius: var(--capsule-radius);
+        --tag-padding-x: var(--capsule-padding);
+        --tag-border-width: var(--capsule-border-width);
+        --tag-color: var(--role-on-surface-variant);
+        --tag-color-hover: var(--role-on-surface);
+        --tag-background: transparent;
+        --tag-background-hover: color-mix(
+            in srgb,
+            var(--role-on-surface-variant) var(--capsule-hover-mix),
+            transparent
+        );
+        --tag-border-color: color-mix(
+            in srgb,
+            var(--role-on-surface) var(--capsule-neutral-border-mix),
+            var(--background-primary)
+        );
+        --tag-border-color-hover: var(--tag-border-color);
+        --tag-decoration: none;
+        --tag-decoration-hover: none;
+
+        display: inline-block;
+        box-sizing: border-box;
+        height: var(--capsule-height);
+        padding-block: 0;
+        line-height: calc(var(--capsule-height) - 2 * var(--capsule-border-width));
+        font-family: var(--font-monospace);
+        font-size: var(--capsule-font-size);
+        font-weight: var(--capsule-font-weight);
+        font-synthesis: none;
+        white-space: nowrap;
+        vertical-align: middle;
+        translate: 0 calc(-1 * var(--capsule-lift));
+
+        @supports (text-box: trim-both cap alphabetic) and (margin: 1cap) {
+            line-height: 1;
+            vertical-align: baseline;
+            text-box: trim-both cap alphabetic;
+            padding-block: calc(
+                (var(--capsule-height) - 2 * var(--capsule-border-width) - 1cap) / 2
+            );
+        }
+    }
+}

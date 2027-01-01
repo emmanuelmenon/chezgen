@@ -1,0 +1,326 @@
+/* Screenplay (Fountain Editor), by Emmanuel Menon, MIT */
+
+/* ============================================================
+   1. FOUNTAIN EDITOR: font, line widths, casing
+   Needs the Fountain Editor plugin and a note marked as fountain.
+   https://obsidian-fountain-editor.chuangcaleb.com/references/css-tokens/
+
+   The plugin sets its tokens on .markdown-source-view.fountain, so a value
+   set on body can never reach them. This rule is more specific and maps the
+   Style Manager settings onto the plugin's own tokens. The ch unit keeps the
+   layout consistent with industry-standard screenplay PDFs.
+   ============================================================ */
+
+body:not(.chz-no-screenplay) .markdown-source-view.fountain {
+  --fountain-font-family: var(--screenplay-font, "{{ .t.font.screenplay.name }}", "Courier Prime", "Courier New", "Courier", monospace);
+  --fountain-line-width: var(--screenplay-line-width, 60ch);
+  --fountain-character-line-width: var(--screenplay-character-width, 16ch);
+  --fountain-dialogue-line-width: var(--screenplay-dialogue-width, 38ch);
+  --fountain-parenthetical-line-width: var(--screenplay-parenthetical-width, 29ch);
+}
+
+body:not(.chz-no-screenplay) :is(.cm-fountain-scene-heading, .cm-fountain-character) {
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   2. FORMAT HELPER (toggle: h-syntax)
+   Labels the element type of the active line. Every rule starts with
+   body.h-syntax:not(.chz-no-screenplay), so nothing is matched while the toggle is off.
+   ============================================================ */
+
+body.h-syntax:not(.chz-no-screenplay) .cm-line.cm-active[class*="cm-fountain-"]::before {
+  content: var(--sp-label);
+  background-color: var(--sp-label-bg);
+  position: absolute;
+  margin-left: -110px;
+  padding: {{ index .t.space "3xs" }}px {{ index .t.space "2xs" }}px;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+  color: var(--background-primary);
+  font-family: var(--font-default);
+  font-size: {{ .t.tx_body.xs }}px;
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+}
+
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-scene-heading { --sp-label: "Scene Heading"; --sp-label-bg: var(--color-blue); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-action        { --sp-label: "Action Line";   --sp-label-bg: var(--color-green); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-character     { --sp-label: "Character";     --sp-label-bg: var(--color-orange); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-dialogue      { --sp-label: "Dialogue";      --sp-label-bg: var(--color-cyan); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-parenthetical { --sp-label: "Parenthetical"; --sp-label-bg: var(--color-yellow); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-page-break    { --sp-label: "Page Break";    --sp-label-bg: var(--color-pink); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-synopsis      { --sp-label: "Synopsis";      --sp-label-bg: var(--color-cyan); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-lyrics        { --sp-label: "Lyrics";        --sp-label-bg: var(--color-pink); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-section       { --sp-label: "Section";       --sp-label-bg: var(--color-purple); }
+
+/* ============================================================
+   3. READING VIEW AND PDF EXPORT
+   Styles the .screenplay markup that a Fountain renderer outputs
+   (fountain-js style: .dialogue, h4 characters, h3 scene headings,
+   h2 transitions). Fountain Editor does not render in reading view, so
+   this section only takes effect when another plugin does. Delete the
+   whole section if you do not use one.
+   ============================================================ */
+
+body:not(.chz-no-screenplay) {
+    .screenplay {
+      --sp-font: var(--screenplay-font, "{{ .t.font.screenplay.name }}", "Courier Prime", "Courier New", "Courier", monospace);
+      --sp-bold: {{ .t.font_weight.semibold }};
+      --sp-italic: italic;
+      --font-text: var(--sp-font);
+      --font-monospace: var(--sp-font);
+      --h2-font: var(--sp-font);
+      --h3-font: var(--sp-font);
+      --h4-font: var(--sp-font);
+      font-family: var(--sp-font);
+      font-size: 12pt;
+      line-height: 1.25;
+      text-align: left;
+      width: 63ch;
+      min-width: 63ch;
+      max-width: 63ch;
+      margin: 0 auto;
+      padding: 0;
+      overflow: auto;
+    }
+
+    /* "Strip special styling" works by flipping these two variables */
+    &.strip-all .screenplay {
+      --sp-bold: normal;
+      --sp-italic: normal;
+    }
+
+    .screenplay > * { text-indent: 0 !important; }
+    .screenplay > br { clear: both; }
+    .screenplay > div.action p { margin-top: 1em; }
+
+    /* scene headings */
+    .screenplay > h3 {
+      padding: 0 !important;
+      color: var(--h1-color) !important;
+      font-size: inherit !important;
+      font-weight: var(--sp-bold) !important;
+      text-align: left !important;
+      text-transform: uppercase;
+    }
+
+    /* transitions */
+    .screenplay > h2 {
+      padding: 0 !important;
+      color: var(--h3-color) !important;
+      font-size: inherit !important;
+      font-weight: var(--sp-bold) !important;
+      text-align: right !important;
+      text-transform: uppercase;
+    }
+
+    /* character names */
+    .screenplay .dialogue h4 {
+      width: fit-content;
+      margin: 0 !important;
+      padding: 0.1in 0 0 2.5in !important;
+      color: var(--h2-color);
+      font-size: inherit !important;
+      font-weight: var(--sp-bold) !important;
+      text-align: left;
+      text-transform: uppercase;
+      break-after: avoid-page !important;
+    }
+
+    /* dialogue, parentheticals, and keeping a speech on one page */
+    .screenplay .dialogue { break-inside: avoid; }
+
+    .screenplay .dialogue > p {
+      width: calc(100% - 2.3in) !important;
+      max-width: calc(100% - 2.3in) !important;
+      margin: 0 0 0 1.5in !important;
+      padding: 0 !important;
+      text-align: left;
+      break-before: avoid-page !important;
+    }
+
+    .screenplay .dialogue > .parenthetical {
+      margin: 0 0 0 1.91in !important;
+      padding: 0 !important;
+      font-style: var(--sp-italic);
+      text-align: left;
+    }
+
+    /* dual dialogue (declared after the rules above so it wins) */
+    .screenplay .dual-dialogue {
+      display: flex;
+      gap: 0.5in;
+      margin-top: 1em;
+    }
+    .screenplay .dual-dialogue h4 {
+      margin-left: 1.1in !important;
+      padding: 0 !important;
+    }
+
+    /* centered text, sections, underline */
+    .screenplay p.centered { text-align: center; padding-left: 2.5in; }
+    .screenplay p.section {
+      margin: 0 !important;
+      padding-left: 2.5in;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .screenplay .underline { font-weight: var(--sp-bold); }
+
+    /* synopses: a speech-bubble marker that expands on hover */
+    .screenplay p.synopsis { visibility: hidden; margin: 0; padding: 0; }
+    .screenplay p.synopsis:not(:hover)::before { visibility: visible; content: "💬"; }
+    .screenplay p.synopsis:hover {
+      visibility: visible;
+      margin-left: 198px;
+      padding: 0.2em 10px;
+      background: var(--background-secondary);
+      border: {{ .t.stroke.default }}px solid var(--background-modifier-border);
+      border-radius: var(--radius-s);
+      box-shadow: var(--shadow-s);
+      color: var(--text-normal);
+      font-family: var(--font-monospace);
+      font-size: calc(var(--font-ui-small) + 1px);
+      line-height: 1.5;
+    }
+
+    /* toggles */
+    &.hide-sections .screenplay p.section,
+    &.hide-synopsis .screenplay p.synopsis { display: none; }
+}
+
+/* PDF export. Everything is scoped to .screenplay so exporting an
+   ordinary note is not affected. */
+@media print {
+  @page {
+    size: letter;
+    margin: 1in 0.5in 1in 1.5in;
+  }
+
+  body:not(.chz-no-screenplay) {
+      .markdown-preview-view:has(.screenplay) { --file-line-width: 100% !important; }
+
+      .screenplay,
+      .screenplay * { line-height: 1 !important; }
+
+      .screenplay h3 { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+
+      .screenplay p {
+        width: 61ch !important;
+        min-width: 61ch !important;
+        max-width: 61ch !important;
+        margin-bottom: 0 !important;
+      }
+
+      .screenplay .dialogue p {
+        width: calc(100% - 2.5in) !important;
+        min-width: calc(100% - 2.5in) !important;
+        max-width: calc(100% - 2.5in) !important;
+        white-space: initial;
+      }
+
+      /* page breaks; the synopsis marker should not print */
+      .screenplay hr { break-after: page; visibility: hidden; }
+      .screenplay p.synopsis { display: none; }
+
+      /* "Export only" strips special styling here, "Everywhere" does it above */
+      &.strip-export .screenplay {
+        --sp-bold: normal;
+        --sp-italic: normal;
+      }
+  }
+}
+
+/* @settings
+
+name: Screenplay
+id: screenplay-settings
+settings:
+    -
+        id: fountain-editor-heading
+        title: Fountain Editor
+        type: heading
+        level: 1
+    -
+        id: screenplay-font
+        title: Font
+        description: Used in the editor, the reading view and PDF export. Courier fonts export best, and a comma-separated list gives fallbacks.
+        type: variable-text
+        default: '"{{ .t.font.screenplay.name }}", "Courier Prime", "Courier New", "Courier", monospace'
+    -
+        id: screenplay-line-width
+        title: Action line width
+        description: Also sets the left and right margins of the page.
+        type: variable-number-slider
+        default: 60
+        min: 40
+        max: 80
+        step: 1
+        format: ch
+    -
+        id: screenplay-character-width
+        title: Character line width
+        type: variable-number-slider
+        default: 16
+        min: 8
+        max: 40
+        step: 1
+        format: ch
+    -
+        id: screenplay-dialogue-width
+        title: Dialogue line width
+        type: variable-number-slider
+        default: 38
+        min: 20
+        max: 60
+        step: 1
+        format: ch
+    -
+        id: screenplay-parenthetical-width
+        title: Parenthetical line width
+        type: variable-number-slider
+        default: 29
+        min: 15
+        max: 50
+        step: 1
+        format: ch
+    -
+        id: h-syntax
+        title: Format helper
+        description: Shows the element type of the active line, for example Scene Heading.
+        type: class-toggle
+        default: false
+    -
+        id: reading-pdf-heading
+        title: Reading view and PDF
+        type: heading
+        level: 1
+    -
+        id: strip-styling
+        title: Strip special styling
+        description: Scene headings, character names and underlines are bold and parentheticals are italic, which is not standard in a screenplay. Choose where to remove that, or leave it blank to keep it everywhere.
+        type: class-select
+        allowEmpty: true
+        default: strip-export
+        options:
+            -
+                label: Export only
+                value: strip-export
+            -
+                label: Everywhere
+                value: strip-all
+    -
+        id: hide-synopsis
+        title: Hide synopses
+        description: Hides synopsis lines, the ones that start with an equals sign.
+        type: class-toggle
+        default: false
+    -
+        id: hide-sections
+        title: Hide sections
+        description: Hides section lines, the markdown headings inside a fountain file.
+        type: class-toggle
+        default: false
+*/

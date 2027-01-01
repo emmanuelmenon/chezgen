@@ -1,0 +1,182 @@
+{{- $t := .t -}}
+body {
+  /* SECTION: COMPONENTS */
+ 
+  /* SECTION: BUTTON */
+  --button-radius: var(--input-radius); /* Button radius */
+ 
+  /* SECTION: CHECKBOX */
+  --checkbox-radius: var(--radius-s); /* Radius */
+  --checkbox-size: var(--font-preferred-size); /* Height and width */
+  --checkbox-marker-color: var(--background-primary); /* Marker color for the check itself */
+  --checkbox-color: var(--interactive-accent); /* Background color */
+  --checkbox-color-hover: var(--interactive-accent-hover); /* Background color (hover) */
+  --checkbox-border-color: var(--text-faint); /* Unchecked border color */
+  --checkbox-border-color-hover: var(--text-muted); /* Unchecked border color (hover) */
+  --checklist-done-decoration: line-through; /* Checked text decoration */
+  --checklist-done-color: var(--text-muted); /* Checked text color */
+  --checkbox-margin-inline-start: {{ includeTemplate "convert" (list "em" $t.margin.element) }}; /* start margin */
+ 
+  /* SECTION: COLOR INPUT */
+  --swatch-radius: var(--radius-m);
+  --swatch-width: {{ includeTemplate "convert" (list "em" $t.size.m) }};
+  --swatch-height: {{ includeTemplate "convert" (list "em" $t.size.m) }};
+  --swatch-shadow: inset 0 0 0 {{ $t.stroke.default }}px color-mix(in oklch, var(--mono-100) {{ includeTemplate "convert" (list "pct" $t.alpha.active) }}, transparent); /* Color swatch shadow */
+
+ 
+  /* SECTION: DIALOG */
+  --dialog-width: {{ includeTemplate "convert" (list "px" $t.element.s) }}; /* Dialog default width */
+  --dialog-max-width: {{ $t.dialog.dialog.max_width }}vw; /* Dialog maximum width */
+  --dialog-max-height: {{ $t.dialog.dialog.max_height }}vh; /* Dialog maximum height */
+ 
+  /* SECTION: DRAGGING */
+ 
+  /* SECTION: DROPDOWNS */
+  --dropdown-background: var(--interactive-normal); /* Background color */
+  --dropdown-background-blend-mode: hard-light, normal; /* Background blend mode */
+  --dropdown-background-hover: var(--interactive-hover); /* Background color (hover) */
+  --dropdown-background-position: var(--inset-end) var(--dropdown-icon-inset) top 50%, var(--inset-end) {{ includeTemplate "convert" (list "em" (index $t.space "3xs") (dict "base" $t.tx_body.m)) }} top 50%, 0 0; /* Background position */
+  --dropdown-background-size: var(--dropdown-icon-width) auto, {{ includeTemplate "convert" (list "em" $t.size.xl (dict "base" $t.tx_body.m)) }} {{ includeTemplate "convert" (list "em" $t.size.xl (dict "base" $t.tx_body.m)) }}, 100%; /* Background size */
+  --dropdown-padding: 0 var(--dropdown-padding-end) 0 var(--dropdown-padding-start); /* Padding */
+ 
+  /* SECTION: INDENTATION GUIDES */
+  --indentation-guide-width: var(--border-width); /* Indentation guide border width */
+  --indentation-guide-width-active: var(--border-width); /* Indentation guide border width (active) */
+  --indentation-guide-color: color-mix(in oklch, var(--mono-100) {{ includeTemplate "convert" (list "pct" $t.alpha.pressed) }}, transparent); /* Indentation guide border color */
+  --indentation-guide-color-active: color-mix(in oklch, var(--mono-100) {{ includeTemplate "convert" (list "pct" $t.alpha.scrim_soft) }}, transparent); /* Indentation guide border color (active) */
+  --indentation-guide-editing-indent: {{ includeTemplate "convert" (list "em" $t.space.s) }}; /* Width of the indent in edit mode */
+  --indentation-guide-reading-indent: -{{ includeTemplate "convert" (list "em" $t.space.s) }}; /* Width of the indent in read mode */
+  --indentation-guide-source-indent: {{ includeTemplate "convert" (list "em" (index $t.space "3xs")) }}; /* Width of the indent in source mode */
+ 
+  /* SECTION: MODAL */
+  --modal-background: var(--background-primary); /* Modal background color */
+  --modal-width: {{ $t.dialog.modal.max_width }}vw; /* Modal default width */
+  --modal-height: {{ $t.dialog.modal.max_height }}vh; /* Modal default height */
+  --modal-max-width: {{ includeTemplate "convert" (list "px" (index $t.element "2xl")) }}; /* Modal maximum width */
+  --modal-max-height: {{ includeTemplate "convert" (list "px" $t.element.xl) }}; /* Modal maximum height */
+  --modal-max-width-narrow: {{ $t.element.l }}px; /* Narrow modal maximum width */
+  --modal-border-width: var(--border-width); /* Modal border thickness */
+  --modal-border-color: var(--background-modifier-border-hover); /* Modal border color */
+  --modal-radius: var(--radius-l); /* Modal radius */
+  --modal-community-sidebar-width: {{ includeTemplate "convert" (list "px" (index $t.element "3xs")) }}; /* Community plugin/theme sidebar width */
+ 
+  /* SECTION: MULTI-SELECT */
+  --pill-color: var(--text-muted); /* Pill text color */
+  --pill-color-hover: var(--text-normal); /* Pill text color (hover) */
+  --pill-color-remove: var(--text-faint); /* Pill text color when removing */
+  --pill-color-remove-hover: var(--text-accent); /* Pill text color when removing (hover) */
+  --pill-decoration: none; /* Pill text decoration */
+  --pill-decoration-hover: none; /* Pill text decoration (hover) */
+  --pill-background: transparent; /* Pill background color */
+  --pill-background-hover: transparent; /* Pill background color (hover) */
+  --pill-border-color: var(--background-modifier-border); /* Pill border color */
+  --pill-border-color-hover: var(--background-modifier-border-hover); /* Pill border color (hover) */
+  --pill-border-width: var(--border-width); /* Pill border width */
+  --pill-padding-x: {{ includeTemplate "convert" (list "em" $t.padding.button) }}; /* Pill left/right padding */
+  --pill-padding-y: {{ includeTemplate "convert" (list "em" $t.padding.chip) }}; /* Pill top/bottom padding */
+  --pill-radius: var(--radius-m); /* Pill corner radius */
+  --pill-weight: inherit; /* Pill font weight */
+ 
+  /* SECTION: NAVIGATION */
+  --nav-item-size: var(--font-ui-small); /* Nav item font size */
+  --nav-item-color: var(--text-muted); /* Nav item text color */
+  --nav-item-color-hover: var(--text-normal); /* Nav item text color (hover) */
+  --nav-item-color-active: var(--text-normal); /* Nav item text color (active) */
+  --nav-item-color-selected: var(--text-normal); /* Nav item text color (selected) */
+  --nav-item-color-highlighted: var(--text-accent); /* Nav item text color (highlighted) */
+  --nav-item-background-hover: var(--background-modifier-hover); /* Nav item background color (hover) */
+  --nav-item-background-active: var(--background-modifier-hover); /* Nav item background color (active) */
+  --nav-item-background-selected: color-mix(in oklch, var(--color-accent) {{ includeTemplate "convert" (list "pct" $t.alpha.active) }}, transparent); /* Nav item background color (selected) */
+  --nav-item-padding: var(--size-4-1) var(--size-4-2) var(--size-4-1) var(--size-4-6); /* Nav item padding */
+  --nav-item-parent-padding: var(--nav-item-padding); /* Nav item padding for parent elements */
+  --nav-item-children-padding-start: var(--size-2-2); /* Nav item children start padding */
+  --nav-item-children-margin-start: var(--size-4-3); /* Nav item children start margin */
+  --nav-item-weight: inherit; /* Nav item font weight */
+  --nav-item-weight-hover: inherit; /* Nav item font weight (hover) */
+  --nav-item-weight-active: inherit; /* Nav item font weight (active) */
+  --nav-item-white-space: pre; /* Nav item white-space */
+  --nav-indentation-guide-width: var(--indentation-guide-width); /* Nav item indentation guide border width */
+  --nav-indentation-guide-color: var(--indentation-guide-color); /* Nav item indentation guide border color */
+  --nav-collapse-icon-color: var(--collapse-icon-color); /* Nav item collapse chevron color */
+  --nav-collapse-icon-color-collapsed: var(--text-faint); /* Nav item collapse chevron color (collapsed) */
+  /* SECTION: NAVIGATION HEADINGS */
+  --nav-heading-color: var(--text-normal); /* Nav heading text color */
+  --nav-heading-color-hover: var(--text-normal); /* Nav heading text color (hover) */
+  --nav-heading-color-collapsed: var(--text-faint); /* Collapsed nav heading text color */
+  /* --nav-heading-color-colapsed-hover: ; */ /* Collapsed nav heading text color (hover) */ /* no global default in Obsidian 1.16.2 */
+  --nav-heading-weight: var(--font-medium); /* Nav heading font weight */
+  --nav-heading-weight-hover: var(--font-medium); /* Nav heading font weight (hover) */
+ 
+  /* SECTION: POPOVER */
+  --popover-width: {{ includeTemplate "convert" (list "px" $t.element.s) }}; /* Popover default width */
+  --popover-height: {{ includeTemplate "convert" (list "px" $t.element.xs) }}; /* Popover default height */
+  --popover-max-height: {{ $t.dialog.modal.max_height }}vh; /* Popover maximum height */
+  --popover-font-size: var(--font-preferred-size); /* Popover font size */
+  --popover-pdf-width: {{ $t.element.s }}px; /* PDF file preview width */
+  --popover-pdf-height: {{ includeTemplate "convert" (list "px" $t.element.xs) }}; /* PDF file preview height */
+ 
+  /* SECTION: PROMPT */
+  --prompt-input-height: {{ includeTemplate "convert" (list "px" (index $t.size "2xl")) }}; /* Prompt input height */
+  --prompt-width: {{ $t.element.m }}px; /* Prompt width */
+  --prompt-max-width: {{ $t.dialog.dialog.max_width }}vw; /* Prompt max width (for narrow windows) */
+  --prompt-max-height: {{ $t.dialog.dialog.max_height }}vh; /* Prompt max height */
+  --prompt-border-width: var(--border-width); /* Prompt border width */
+  --prompt-border-color: var(--background-modifier-border-hover); /* Prompt border color */
+ 
+  /* SECTION: SLIDER */
+  /* --slider-thumb-border-width: ; */ /* Slider thumb border width */ /* no global default in Obsidian 1.16.2 */
+  /* --slider-thumb-border-color: ; */ /* Slider thumb border color */ /* no global default in Obsidian 1.16.2 */
+  --slider-thumb-height: {{ includeTemplate "convert" (list "px" $t.size.icon_s) }}; /* Slider thumb height */
+  --slider-thumb-width: {{ includeTemplate "convert" (list "px" $t.size.icon_s) }}; /* Slider thumb width */
+  /* --slider-thumb-y: ; */ /* Slider thumb Y position */ /* no global default in Obsidian 1.16.2 */
+  --slider-thumb-radius: var(--radius-xl); /* Slider thumb radius */
+  --slider-track-background: var(--background-modifier-border-hover); /* Slider track background color */
+  --slider-track-height: {{ $t.stroke.emphasis }}px; /* Slider track height and border radius */
+ 
+  /* SECTION: TABS */
+  --tab-background-active: var(--background-primary); /* Tab background color (active tab) */
+  --tab-text-color: var(--text-faint); /* Tab text color */
+  --tab-text-color-active: var(--text-muted); /* Tab text color (non-focused window, active) */
+  --tab-text-color-focused: var(--text-muted); /* Tab text color (focused window) */
+  --tab-text-color-focused-active: var(--text-muted); /* Tab text color (focused window, active) */
+  --tab-text-color-focused-highlighted: var(--text-accent); /* Tab text color (focused window, highlighted) */
+  --tab-text-color-focused-active-current: var(--text-normal); /* Tab text color (focused window, current tab) */
+  --tab-font-size: var(--font-ui-small); /* Tab font size */
+  --tab-font-weight: inherit; /* Tab font weight */
+  --tab-container-background: var(--background-secondary); /* Tab container background color */
+  --tab-divider-color: var(--background-modifier-border-hover); /* Tab divider color */
+  --tab-outline-color: var(--divider-color); /* Tab outline color */
+  --tab-outline-width: var(--border-width); /* Tab outline width */
+  --tab-curve: var(--radius-m); /* Tab curve radius */
+  --tab-radius: var(--radius-m); /* Tab outer radius */
+  --tab-radius-active: var(--radius-m) var(--radius-m) 0 0; /* Tab outer radius (active tab) */
+  --tab-width: {{ includeTemplate "convert" (list "px" (index $t.element "3xs")) }}; /* Tab default width */
+  --tab-max-width: {{ index $t.element "2xs" }}px; /* Tab maximum width */
+  
+  /* SECTION: TAB STACKS */
+  --tab-stacked-pane-width: {{ includeTemplate "convert" (list "px" $t.element.l) }}; /* Stacked pane width */
+  --tab-stacked-header-width: var(--header-height); /* Stacked header width */
+  --tab-stacked-font-size: var(--font-ui-small); /* Stacked tab font size */
+  --tab-stacked-font-weight: var(--font-normal); /* Stacked tab font weight */
+  --tab-stacked-text-align: start; /* Stacked tab text alignment */
+  --tab-stacked-text-transform: rotate(0deg); /* Stacked tab text transform */
+  --tab-stacked-text-writing-mode: vertical-lr; /* Stacked tab text writing mode */
+ 
+  /* SECTION: TEXT INPUT */
+  --input-height: {{ includeTemplate "convert" (list "px" (index $t.size "2xl")) }}; /* Input height */
+  --input-radius: var(--radius-m); /* Input radius */
+  --input-font-weight: var(--font-normal); /* Input font weight */
+  --input-border-width: var(--border-width); /* Input border width */
+ 
+  /* SECTION: TOGGLE */
+  --toggle-border-width: var(--border-width); /* Toggle border width */
+  --toggle-width: {{ includeTemplate "convert" (list "px" (index $t.size "2xl")) }}; /* Toggle width */
+  --toggle-radius: var(--radius-xl); /* Toggle radius */
+  --toggle-thumb-radius: var(--radius-xl); /* Toggle thumb radius */
+  --toggle-thumb-height: {{ includeTemplate "convert" (list "px" $t.size.icon_s) }}; /* Toggle thumb height */
+  --toggle-thumb-width: {{ includeTemplate "convert" (list "px" $t.size.icon_s) }}; /* Toggle thumb width */
+  --toggle-s-border-width: var(--border-width); /* Small toggle border width */
+  --toggle-s-width: {{ includeTemplate "convert" (list "px" $t.size.xl) }}; /* Small toggle width */
+  --toggle-s-thumb-height: {{ includeTemplate "convert" (list "px" $t.size.xs) }}; /* Small toggle thumb height */
+  --toggle-s-thumb-width: {{ includeTemplate "convert" (list "px" $t.size.xs) }}; /* Small toggle thumb width */
+}

@@ -1,0 +1,15 @@
+{{- $t := .t -}}
+/* SECTION: PLATFORM */
+/* Obsidian's own platform overrides, repeated so the blocks above don't cancel them.
+ * These win over .theme-light and .theme-dark on that platform. */
+.mod-macos {
+  --interactive-normal: var(--background-modifier-border);
+  --interactive-hover: var(--background-modifier-border);
+}
+ 
+.is-mobile {
+  --caret-color: var(--text-accent);
+  --interactive-normal: var(--background-secondary);
+  --interactive-hover: var(--background-modifier-border);
+  --background-modifier-form-field: var(--interactive-normal);
+}

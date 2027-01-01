@@ -1,0 +1,44 @@
+{{- $t := .t -}}
+body {
+	/* SECTION: TYPOGRAPHY */
+	/* SECTION: FONTS */
+	--font-interface-theme: "{{ $t.text.ui.font.name }}"; /* Font used for UI elements */
+	--font-text-theme: "{{ $t.text.body.font.name }}"; /* Font used for text in the editor */
+	--font-monospace-theme: "{{ $t.text.code.font.name }}"; /* Font used for monospaced content such as code blocks and inline code */
+	
+	/* SECTION: BODY SIZE */
+	--font-text-size: {{ $t.tx_body.m }}px; /* Editor font size. Defined by the user under Appearance settings. */
+	--font-smallest: {{ includeTemplate "convert" (list "em" $t.tx_body.xs (dict "base" $t.tx_body.m)) }};
+	--font-smaller: {{ includeTemplate "convert" (list "em" $t.tx_body.xs (dict "base" $t.tx_body.m)) }};
+	--font-small: {{ includeTemplate "convert" (list "em" $t.tx_body.s (dict "base" $t.tx_body.m)) }};
+
+	/* SECTION: UI SIZE */
+	--font-ui-smaller: {{ $t.tx_ui.s }}px;
+	--font-ui-small: {{ $t.tx_ui.s }}px;
+	--font-ui-medium: {{ $t.tx_ui.m }}px;
+	--font-ui-large: {{ $t.tx_ui.l }}px;
+	
+	/* SECTION: FONT WEIGHT */
+	--font-thin: {{ $t.font_weight.thin }};
+	--font-extralight: {{ $t.font_weight.extralight }};
+	--font-light: {{ $t.font_weight.light }};
+	--font-normal: {{ $t.font_weight.normal }};
+	--font-medium: {{ $t.font_weight.medium }};
+	--font-semibold: {{ $t.font_weight.semibold }};
+	--font-bold: {{ $t.font_weight.bold }};
+	--font-extrabold: {{ $t.font_weight.extrabold }};
+	--font-black: {{ $t.font_weight.black }};
+
+	/* SECTION: TEXT FORMATTING */
+	--font-weight: var(--font-normal); /* Regular text weight */
+	--bold-modifier: {{ sub $t.font_weight.bold $t.font_weight.normal }}; /* Added weight for bolded text */
+	--bold-weight: calc(var(--font-weight) + var(--bold-modifier)); /* Bold text font weight */
+	--bold-color: inherit; /* Bold text color */
+	--italic-color: inherit; /* Italic text color */
+	/* SECTION: LINE HEIGHTS */
+	--line-height-normal: {{ $t.leading.body }}; /* Default line height */
+	--line-height-tight: {{ $t.leading.ui }}; /* Used in search results, tree items, tooltips, and other smaller spaces */
+	/* SECTION: PARAGRAPH SPACING */
+	--heading-spacing: {{ includeTemplate "convert" (list "rem" $t.baseline.heading) }}; /* Spacing above headings */
+	--p-spacing: {{ includeTemplate "convert" (list "rem" $t.baseline.p) }}; /* Spacing between paragraphs */
+}

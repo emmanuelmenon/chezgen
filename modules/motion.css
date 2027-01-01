@@ -1,0 +1,29 @@
+{{- $t := .t -}}
+{{- define "bezier" -}}
+{{- $a := index .points 0 }}{{ $b := index .points 1 -}}
+cubic-bezier({{ index $a 0 }}, {{ index $a 1 }}, {{ index $b 0 }}, {{ index $b 1 }})
+{{- end -}}
+body {
+  /* SECTION: MOTION */
+
+  /* SECTION: DURATIONS (duration.jsonc) */
+  --anim-duration-none: 0ms;
+  --anim-duration-superfast: {{ $t.duration.instant }}ms;
+  --anim-duration-fast: {{ $t.duration.fast }}ms;
+  --anim-duration-moderate: {{ $t.duration.default }}ms;
+  --anim-duration-slow: {{ $t.duration.slow }}ms;
+
+  /* SECTION: EASING (curve.jsonc) */
+  --anim-motion-smooth: {{ template "bezier" $t.curve.ease_out_quint }};
+  --anim-motion-delay: {{ template "bezier" $t.curve.smooth_out }};
+  --anim-motion-jumpy: {{ template "bezier" $t.curve.smooth_in }};
+  --anim-motion-swing: {{ template "bezier" $t.curve.quick }};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+{{- range list "superfast" "fast" "moderate" "slow" }}
+    --anim-duration-{{ . }}: {{ $t.duration.reduced_motion.duration }}ms;
+{{- end }}
+  }
+}

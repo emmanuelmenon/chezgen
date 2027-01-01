@@ -1,0 +1,43 @@
+{{- $t := .t -}}
+body {
+  /* SECTION: PLUGINS */
+ 
+  /* SECTION: CANVAS */
+  --canvas-background: var(--background-primary); /* Canvas background color */
+  --canvas-card-label-color: var(--text-faint); /* Canvas card label text color */
+  --canvas-dot-pattern: var(--color-base-30); /* Canvas dot pattern color */
+  --canvas-color-1: var(--color-red); /* Canvas card color 1 */
+  --canvas-color-2: var(--color-orange); /* Canvas card color 2 */
+  --canvas-color-3: var(--color-yellow); /* Canvas card color 3 */
+  --canvas-color-4: var(--color-green); /* Canvas card color 4 */
+  --canvas-color-5: var(--color-cyan); /* Canvas card color 5 */
+  --canvas-color-6: var(--color-purple); /* Canvas card color 6 */
+ 
+  /* SECTION: GRAPH */
+  --graph-controls-width: {{ index $t.element "3xs" }}px; /* Graph controls width */
+  --graph-text: var(--text-normal); /* Node text color */
+  --graph-line: var(--color-base-35, var(--background-modifier-border-focus)); /* Line color */
+  --graph-node: var(--text-muted); /* Resolved node color */
+  --graph-node-unresolved: var(--text-faint); /* Unresolved node color */
+  --graph-node-focused: var(--text-accent); /* Focused node color */
+  --graph-node-tag: var(--color-green); /* Tag node color */
+  --graph-node-attachment: var(--color-yellow); /* Attachment node color */
+ 
+  /* SECTION: SEARCH */
+  --search-clear-button-color: var(--text-muted); /* Clear search button color */
+  --search-clear-button-size: {{ $t.size.xs }}px; /* Clear search button size */
+  --search-icon-color: var(--text-muted); /* Search magnifying glass icon color */
+  --search-icon-size: {{ $t.size.s }}px; /* Search icon size */
+  --search-result-background: var(--background-primary); /* Search result background color */
+ 
+  /* SECTION: SYNC */
+  --sync-avatar-color-current-user: transparent; /* Avatar color for current user */
+  --sync-avatar-color-1: var(--color-red); /* Avatar color 1 */
+  --sync-avatar-color-2: var(--color-orange); /* Avatar color 2 */
+  --sync-avatar-color-3: var(--color-yellow); /* Avatar color 3 */
+  --sync-avatar-color-4: var(--color-green); /* Avatar color 4 */
+  --sync-avatar-color-5: var(--color-cyan); /* Avatar color 5 */
+  --sync-avatar-color-6: var(--color-blue); /* Avatar color 6 */
+  --sync-avatar-color-7: var(--color-purple); /* Avatar color 7 */
+  --sync-avatar-color-8: var(--color-pink); /* Avatar color 8 */
+}

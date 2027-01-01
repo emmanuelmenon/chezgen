@@ -1,0 +1,57 @@
+{{- $t := .t -}}
+body {
+  /* SECTION: WINDOW */
+ 
+  /* SECTION: DIVIDER */
+  --divider-color: var(--background-modifier-border); /* Divider border color */
+  --divider-color-hover: var(--interactive-accent); /* Divider border color (hover) */
+  --divider-width: {{ $t.stroke.default }}px; /* Divider border width */
+  --divider-width-hover: {{ $t.stroke.xl }}px; /* Divider border width (hover) */
+  --divider-vertical-height: calc(100% - var(--header-height)); /* Divider vertical height */
+ 
+  /* SECTION: RIBBON */
+  --ribbon-background: var(--background-secondary); /* Ribbon background color */
+  --ribbon-background-collapsed: var(--background-primary); /* Ribbon background color (collapsed sidebar) */
+  --ribbon-width: {{ index $t.size "2xl" }}px; /* Ribbon width */
+  --ribbon-padding: var(--size-4-2) var(--size-4-1) var(--size-4-3); /* Ribbon padding */
+ 
+  /* SECTION: SCROLLBAR */
+  --scrollbar-bg: transparent; /* Scrollbar background color */
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--mono-100) {{ includeTemplate "convert" (list "pct" $t.alpha.pressed) }}, transparent); /* Scrollbar thumb background color */
+  --scrollbar-active-thumb-bg: color-mix(in oklch, var(--mono-100) {{ includeTemplate "convert" (list "pct" $t.alpha.selection) }}, transparent); /* Scrollbar thumb background color (active) */
+ 
+  /* SECTION: SIDEBAR */
+  --sidebar-markdown-font-size: calc(var(--font-preferred-size) * {{ divf $t.tx_body.s $t.tx_body.m | printf "%.3f" }}); /* Font size for Markdown files in sidebars */
+  --sidebar-tab-text-display: none; /* display property for tab text in sidebars */
+ 
+  /* SECTION: STATUS BAR */
+  --status-bar-background: var(--background-secondary); /* Status bar background color */
+  --status-bar-border-color: var(--divider-color); /* Status bar border color */
+  --status-bar-border-width: var(--border-width) 0 0 var(--border-width); /* Status bar border width */
+  --status-bar-font-size: var(--font-ui-smaller); /* Status bar font size */
+  --status-bar-text-color: var(--text-muted); /* Status bar text color */
+  --status-bar-position: fixed; /* Status bar position property */
+  --status-bar-radius: var(--radius-m) 0 0 0; /* Status bar radius */
+  /* --status-bar-scroll-padding: ; */ /* Status bar scroll padding */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* SECTION: VAULT PROFILE */
+  --vault-profile-display: flex; /* display property for the vault profile */
+  --vault-profile-actions-display: flex; /* display property for the action buttons in the vault profile */
+  --vault-profile-font-size: var(--font-ui-small); /* Font size */
+  --vault-profile-font-weight: var(--font-medium); /* Font weight */
+  --vault-profile-color: var(--text-normal); /* Text color */
+  --vault-profile-color-hover: var(--vault-profile-color); /* Text color (hover) */
+ 
+  /* SECTION: WINDOW FRAME */
+  --titlebar-background: var(--background-secondary); /* Titlebar background color */
+  --titlebar-background-focused: var(--background-secondary); /* Titlebar background color (focused window) */
+  --titlebar-border-width: 0px; /* Titlebar border width */
+  --titlebar-border-color: var(--background-modifier-border); /* Titlebar border color */
+  --titlebar-text-color: var(--text-muted); /* Titlebar text color */
+  --titlebar-text-color-focused: var(--text-normal); /* Titlebar text color (focused window) */
+  --titlebar-text-weight: var(--font-bold); /* Titlebar font weight */
+  --header-height: {{ add $t.size.xl $t.space.xs }}px; /* Default height for frame elements */
+ 
+  /* SECTION: WORKSPACE */
+  --workspace-background-translucent: color-mix(in oklch, var(--mono-0) {{ includeTemplate "convert" (list "pct" $t.alpha.muted) }}, transparent); /* Background for translucent windows */
+}

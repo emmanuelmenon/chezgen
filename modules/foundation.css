@@ -1,0 +1,68 @@
+{{- $t := .t -}}
+body {
+/* SECTION: FOUNDATION */
+
+    --accent-color: var(--color-accent);
+
+  	/* SECTION: RADIUS & BORDER */
+	/* Square everywhere: follows border.radius ($radius.none) */
+  	--border-width: {{ $t.border.width }}px;
+	--radius-s: {{ $t.border.radius }}px;
+	--radius-m: {{ $t.border.radius }}px;
+  	--radius-l: {{ $t.border.radius }}px;
+   	--radius-xl: {{ $t.border.radius }}px;
+
+	
+	/* SECTION: CURSOR & ICONS */
+	--cursor: default; /* Cursor for interactive elements */
+	--cursor-link: {{ $t.cursor.on_link }}; /* Cursor for links */
+	--icon-size: var(--icon-m); /* Shorthand for icon width and length */
+	--icon-stroke: var(--icon-m-stroke-width); /* Shorthand for icon stroke width */
+	--icon-opacity: {{ $t.icon.opacity.base }}; /* Icon opacity */
+	--icon-opacity-hover: {{ $t.icon.opacity.hover }}; /* Icon opacity (hovered) */
+	--icon-opacity-active: {{ $t.icon.opacity.active }}; /* Icon opacity (active) */
+	--clickable-icon-radius: var(--radius-s); /* Clickable icon button radius */
+  
+	/* SECTION: SIZE */
+	--icon-xs: {{ $t.size.xs }}px;
+	--icon-s: {{ $t.size.s }}px;
+	--icon-m: {{ $t.size.m }}px;
+	--icon-l: {{ $t.size.l }}px;
+	--icon-xl: {{ $t.size.xl }}px;
+
+	/* SECTION: STROKE */
+	--icon-xs-stroke-width: {{ $t.stroke.emphasis }}px;
+	--icon-s-stroke-width: {{ $t.stroke.emphasis }}px;
+	--icon-m-stroke-width: {{ $t.stroke.emphasis }}px;
+	--icon-l-stroke-width: {{ $t.stroke.default }}px;
+	--icon-xl-stroke-width: {{ $t.stroke.default }}px;
+
+	 
+	/* SECTION: LAYERS */
+	--layer-cover: 5;
+	--layer-sidedock: 10;
+	--layer-status-bar: 15;
+	--layer-popover: 30;
+	--layer-slides: 45;
+	--layer-modal: 50;
+	--layer-notice: 60;
+	--layer-menu: 65;
+	--layer-tooltip: 70;
+	--layer-dragged-item: 80;
+
+	/* SECTION: SPACING */
+	--size-2-1: {{ index $t.space "3xs" }}px;
+	--size-2-2: {{ index $t.space "2xs" }}px;
+	--size-2-3: {{ add (index $t.space "2xs") (index $t.space "3xs") }}px;
+	--size-4-1: {{ index $t.space "2xs" }}px;
+	--size-4-2: {{ $t.space.xs }}px;
+	--size-4-3: {{ $t.space.s }}px;
+	--size-4-4: {{ $t.space.m }}px;
+	--size-4-5: {{ add $t.space.m (index $t.space "2xs") }}px;
+	--size-4-6: {{ $t.space.l }}px;
+	--size-4-8: {{ $t.space.xl }}px;
+	--size-4-9: {{ add $t.space.xl (index $t.space "2xs") }}px;
+	--size-4-12: {{ index $t.space "2xl" }}px;
+	--size-4-16: {{ index $t.space "3xl" }}px;
+	--size-4-18: {{ add (index $t.space "3xl") $t.space.xs }}px;
+}

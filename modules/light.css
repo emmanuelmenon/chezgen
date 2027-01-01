@@ -1,0 +1,133 @@
+{{- $t := .t -}}
+{{- $light := .light -}}
+{{- /* Key shadow; dark mode adds the white overlay as an inset tint. */ -}}
+{{- define "shadow" -}}
+{{- if not .on }}none{{ else -}}
+{{ .s.x }}px {{ .s.y }}px {{ .s.blur }}px {{ .s.spread }}px {{ includeTemplate "convert" (list "rgba" .s.colour .s.alpha) }}
+{{- if gt (float64 .s.overlay.alpha) 0.0 }}, inset 0 0 0 100vmax {{ includeTemplate "convert" (list "rgba" .s.overlay.colour .s.overlay.alpha) }}{{ end }}
+{{- end -}}
+{{- end -}}
+.theme-light {
+  /* SECTION: BASE COLORS */
+  --color-base-00: {{ $light.palette.bg }};
+  --color-base-05: {{ $light.palette.bg }};
+  --color-base-10: {{ $light.palette.bg2 }};
+  --color-base-20: {{ $light.palette.bg2 }};
+  --color-base-25: {{ $light.palette.ui }};
+  --color-base-30: {{ $light.palette.ui }};
+  --color-base-35: {{ $light.palette.ui2 }};
+  --color-base-40: {{ $light.palette.ui3 }};
+  --color-base-50: {{ $light.palette.tx3 }};
+  --color-base-60: {{ $light.palette.tx2 }};
+  --color-base-70: {{ $light.palette.tx2 }};
+  --color-base-100: {{ $light.palette.tx1 }};
+ 
+  /* SECTION: EXTENDED COLORS */
+  --color-red: {{ $light.palette.re }};
+  --color-orange: {{ $light.palette.or }};
+  --color-yellow: {{ $light.palette.ye }};
+  --color-green: {{ $light.palette.gr }};
+  --color-cyan: {{ $light.palette.cy }};
+  --color-blue: {{ $light.palette.bl }};
+  --color-purple: {{ $light.palette.pu }};
+  --color-pink: {{ $light.palette.ma }};
+  --color-red-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.re) }}; /* DEPRECATED since 1.13. */
+  --color-orange-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.or) }}; /* DEPRECATED since 1.13. */
+  --color-yellow-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.ye) }}; /* DEPRECATED since 1.13. */
+  --color-green-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.gr) }}; /* DEPRECATED since 1.13. */
+  --color-cyan-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.cy) }}; /* DEPRECATED since 1.13. */
+  --color-blue-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.bl) }}; /* DEPRECATED since 1.13. */
+  --color-purple-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.pu) }}; /* DEPRECATED since 1.13. */
+  --color-pink-rgb: {{ includeTemplate "convert" (list "triplet" $light.palette.ma) }}; /* DEPRECATED since 1.13. */
+ 
+  /* SECTION: BLACK AND WHITE */
+  --mono-0: {{ $light.palette.mono }};
+  --mono-100: {{ $light.palette.mono2 }};
+ 
+  /* SECTION: SURFACE COLORS */
+  --background-primary: var(--color-base-00); /* Primary background */
+  --background-primary-alt: var(--color-base-10); /* Background for surfaces on top of primary background */
+  --background-secondary: var(--color-base-20); /* Secondary background */
+  --background-secondary-alt: var(--color-base-05); /* Background for surfaces on top of secondary background */
+  --background-modifier-hover: color-mix(in oklch, var(--mono-100) {{ includeTemplate "convert" (list "pct" $t.alpha.hover) }}, transparent); /* Hovered elements */
+  --background-modifier-active-hover: color-mix(in oklch, var(--interactive-accent) {{ includeTemplate "convert" (list "pct" $t.alpha.pressed) }}, transparent); /* Active hovered elements */
+  --background-modifier-border: var(--color-base-30); /* Border color */
+  --background-modifier-border-hover: var(--color-base-35); /* Border color (hover) */
+  --background-modifier-border-focus: var(--color-base-40); /* Border color (focus) */
+  --background-modifier-error-rgb: var(--color-red-rgb); /* DEPRECATED since 1.13. Error background, RGB value */
+  --background-modifier-error: var(--color-red); /* Error background */
+  --background-modifier-error-hover: var(--color-red); /* Error background (hover) */
+  --background-modifier-success-rgb: var(--color-green-rgb); /* DEPRECATED since 1.13. Success background, RGB value */
+  --background-modifier-success: var(--color-green); /* Success background */
+  --background-modifier-message: color-mix(in oklch, {{ $light.palette.black }} {{ includeTemplate "convert" (list "pct" $t.alpha.text) }}, transparent); /* Messages background */
+  --background-modifier-form-field: var(--color-base-00); /* Form field background */
+ 
+  /* SECTION: INTERACTIVE COLORS */
+  --interactive-normal: var(--color-base-00); /* Background for standard interactive elements */
+  --interactive-hover: var(--color-base-10); /* Background for standard interactive elements (hover) */
+  --interactive-accent: var(--color-accent); /* Background for accented interactive elements */
+  --interactive-accent-hsl: var(--color-accent-hsl); /* DEPRECATED since 1.13. Background for accented interactive elements in HSL */
+  --interactive-accent-hover: var(--color-accent-1); /* Background for accented interactive elements (hover) */
+ 
+  /* SECTION: TEXT FOREGROUND COLORS */
+  --text-normal: var(--color-base-100); /* Normal text */
+  --text-muted: var(--color-base-70); /* Muted text */
+  --text-faint: var(--color-base-50); /* Faint text */
+  --text-on-accent: {{ $light.palette.bg }}; /* Text on accent background when accent is dark */
+  --text-on-accent-inverted: {{ $light.palette.mono2 }}; /* Text on accent background when accent is light */
+  --text-success: var(--color-green); /* Success text */
+  --text-warning: var(--color-orange); /* Warning text */
+  --text-error: var(--color-red); /* Error text */
+  --text-accent: var(--color-accent); /* Accent text */
+  --text-accent-hover: var(--color-accent-1); /* Accent text (hover) */
+ 
+  /* SECTION: TEXT BACKGROUND COLORS */
+  --text-selection: color-mix(in oklch, var(--interactive-accent) {{ includeTemplate "convert" (list "pct" $t.alpha.selection) }}, transparent); /* Selected text background */
+  /* --text-highlight-bg: ; */ /* Highlighted text background */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* SECTION: CARET COLOR */
+  --caret-color: var(--text-normal); /* Caret color */
+ 
+  /* SECTION: OTHER DEPRECATED VARIABLES */
+  --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l); /* DEPRECATED since 1.13. */
+  --mono-rgb-0: {{ includeTemplate "convert" (list "triplet" $light.palette.mono) }}; /* DEPRECATED since 1.13. */
+  --mono-rgb-100: {{ includeTemplate "convert" (list "triplet" $light.palette.mono2) }}; /* DEPRECATED since 1.13. */
+  /* --text-highlight-bg-rgb: ; */ /* DEPRECATED since 1.13. */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* SECTION: MODE-SPECIFIC COMPONENT VARIABLES */
+ 
+  /* SECTION: ACCENT COLOR (the user can override this in Settings > Appearance) */
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); /* The accent color */
+  --color-accent-1: hsl(calc(var(--accent-h) - 1), calc(var(--accent-s) * 1.01), calc(var(--accent-l) * 1.075)); /* A shifted accent shade, used for hover and active states */
+  --color-accent-2: hsl(calc(var(--accent-h) - 3), calc(var(--accent-s) * 1.02), calc(var(--accent-l) * 1.15)); /* A further-shifted accent shade, used for hover and active states */
+
+  /* SECTION: ACCENT COLOUR (ax1) */
+  --accent-h: {{ includeTemplate "convert" (list "h" $light.palette.ax1) }};
+  --accent-s: {{ includeTemplate "convert" (list "s" $light.palette.ax1) }}%;
+  --accent-l: {{ includeTemplate "convert" (list "l" $light.palette.ax1) }}%;
+
+  /* SECTION: LINK COLOUR (tx_link) */
+  --color-link: {{ $light.palette.tx_link }};
+  --color-link-hover: color-mix(in oklch, var(--color-link) {{ includeTemplate "convert" (list "pct" $t.alpha.text) }}, var(--mono-100));
+
+  /* SECTION: ICON COLOURS (icon.jsonc) */
+  --icon-color: {{ $light.icon.colour.regular }};
+  --icon-color-hover: {{ $light.icon.colour.hover }};
+  --icon-color-active: {{ $light.icon.colour.active }};
+  --icon-color-focused: {{ $light.icon.colour.focus }};
+
+  /* SECTION: SURFACES THAT NEED A LITERAL COLOUR */
+  --drag-ghost-background: {{ includeTemplate "convert" (list "rgba" $light.palette.bg2 $t.alpha.overlay) }}; /* Drag ghost background color */
+  --drag-ghost-text-color: {{ $light.palette.tx_faint }}; /* Drag ghost text color */
+  --toggle-thumb-color: {{ includeTemplate "convert" (list "rgb" $light.palette.bg) }}; /* Toggle thumb background color */
+
+  /* SECTION: SHADOWS (shadow.jsonc) */
+{{- range $name := list "interactive" "hover" "dropdown" "float" "modal" }}
+  --shadow-{{ $name }}: {{ template "shadow" (dict "s" (index $light.shadow $name) "on" $t.effect.enable.shadow) }};
+{{- end }}
+  --shadow-s: var(--shadow-dropdown);
+  --shadow-l: var(--shadow-modal);
+  --input-shadow: var(--shadow-interactive);
+  --input-shadow-hover: var(--shadow-hover);
+  --tab-stacked-shadow: var(--shadow-float); /* Stacked tab shadow */
+}

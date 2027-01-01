@@ -3,152 +3,21 @@ SPDX-License-Identifier: MIT
 
 Original work Copyright (C) 2025 Avyrra
 Revisions and extensions to the original snippet.
-Values come from the chezmoi design data; only the switches remain.
+Values come from the design data; the switches live in modules/settings.css.
 */
 
-/* @settings
-name: Extended Typography Styles
-id: extended-typography-styles
-settings:
--
-    id: ets-h-headings
-    title: Headings
-    type: heading
-    level: 2
-    collapsed: true
--
-    id: ets-heading-leading-taper-toggle
-    title: Tighten leading on larger headings
-    type: class-toggle
-    default: true
--
-    id: ets-heading-spacing-toggle
-    title: Apply heading spacing
-    type: class-toggle
-    default: true
--
-    id: ets-balance-headings-toggle
-    title: Balance headings and titles
-    type: class-toggle
-    default: true
--
-    id: ets-h-type
-    title: Type features
-    type: heading
-    level: 2
-    collapsed: true
--
-    id: ets-table-tabular-toggle
-    title: Tabular lining figures in tables
-    type: class-toggle
-    default: true
--
-    id: ets-callout-title-toggle
-    title: Callout titles use the bold weight
-    type: class-toggle
-    default: true
--
-    id: ets-slashed-zero-toggle
-    title: Slashed zero
-    type: class-toggle
--
-    id: ets-disable-ligatures-toggle
-    title: Disable ligatures and contextual alternates
-    type: class-toggle
-    addCommand: true
--
-    id: ets-body-small-caps-toggle
-    title: Small caps in body text
-    type: class-toggle
-    addCommand: true
--
-    id: ets-inline-title-small-caps-toggle
-    title: Small caps in the inline title
-    type: class-toggle
-    addCommand: true
--
-    id: ets-header-small-caps-toggle
-    title: Small caps in headings
-    type: class-toggle
-    addCommand: true
--
-    id: ets-h-colours
-    title: Colours
-    type: heading
-    level: 2
-    collapsed: true
--
-    id: ets-bold-color-decorations-toggle
-    title: Bold colour
-    type: class-toggle
--
-    id: ets-italics-color-decorations-toggle
-    title: Italics colour
-    type: class-toggle
--
-    id: ets-highlight-color-decorations-toggle
-    title: Highlight colour
-    type: class-toggle
--
-    id: ets-strikethrough-color-decorations-toggle
-    title: Strikethrough colour
-    type: class-toggle
--
-    id: ets-h-other
-    title: Links, highlights and wrapping
-    type: heading
-    level: 2
-    collapsed: true
--
-    id: ets-link-underline-select
-    title: Link underline
-    type: class-select
-    allowEmpty: false
-    default: ets-links-default
-    options:
-        -
-            label: Theme default
-            value: ets-links-default
-        -
-            label: On hover only (weaker accessibility)
-            value: ets-links-hover
-        -
-            label: Never (weaker accessibility)
-            value: ets-links-none
--
-    id: ets-link-polish-toggle
-    title: Refine link underlines
-    type: class-toggle
-    default: true
--
-    id: ets-highlight-shape-toggle
-    title: Pad highlights
-    type: class-toggle
--
-    id: ets-pretty-paragraphs-toggle
-    title: Avoid orphans in paragraphs
-    type: class-toggle
--
-    id: ets-wrap-editor-toggle
-    title: Apply wrapping in the editor too
-    type: class-toggle
--
-    id: ets-text-rendering-toggle
-    title: Optimise text rendering
-    type: class-toggle
-*/
 
 .theme-light {
-    --ets-bold-color: {{ .light.palette.tx_bold }};
-    --ets-italics-color: {{ .light.palette.tx_italic }};
+    --ets-bold-color: oklch(from {{ .light.palette.tx_bold }} min(l, 0.5) min(c, 0.14) h);
+    --ets-italics-color: oklch(from {{ .light.palette.tx_italic }} min(l, 0.5) min(c, 0.14) h);
     --ets-highlight-color: {{ includeTemplate "convert" (list "rgba" .light.palette.tx_highlight .t.alpha.selection) }};
-    --ets-strikethrough-color: {{ .light.palette.tx_strikethrough }};
+    --ets-strikethrough-color: oklch(from {{ .light.palette.tx_strikethrough }} min(l, 0.5) min(c, 0.14) h);
 }
 .theme-dark {
-    --ets-bold-color: {{ .dark.palette.tx_bold }};
-    --ets-italics-color: {{ .dark.palette.tx_italic }};
+    --ets-bold-color: oklch(from {{ .dark.palette.tx_bold }} max(l, 0.76) min(c, 0.14) h);
+    --ets-italics-color: oklch(from {{ .dark.palette.tx_italic }} max(l, 0.76) min(c, 0.14) h);
     --ets-highlight-color: {{ includeTemplate "convert" (list "rgba" .dark.palette.tx_highlight .t.alpha.selection) }};
-    --ets-strikethrough-color: {{ .dark.palette.tx_strikethrough }};
+    --ets-strikethrough-color: oklch(from {{ .dark.palette.tx_strikethrough }} max(l, 0.76) min(c, 0.14) h);
 }
 
 /* == Text == */

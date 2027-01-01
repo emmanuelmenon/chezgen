@@ -116,7 +116,7 @@ body {
   --embed-font-style: inherit; /* Embed font-style */
  
   /* SECTION: FILE */
-  --file-line-width: {{ $t.text.line_length }}ch; /* Width of a line when readable line width is turned on */
+  --file-line-width: 66ch; /* Width of a line when readable line width is turned on */
   --file-folding-offset: {{ $t.space.l }}px; /* Width of the line offset for fold indicators */
   --file-margins: var(--file-margins-y) var(--file-margins-x); /* File margins */
   --file-header-font-size: var(--font-ui-small); /* File header font size */
@@ -193,9 +193,9 @@ body {
   --link-decoration-thickness: auto; /* Resolved link text decoration thickness */
   --link-weight: var(--font-weight); /* Link font weight */
   --link-unresolved-color: var(--color-link); /* Unresolved link text color */
-  --link-unresolved-opacity: {{ $t.alpha.nav }}; /* Unresolved link opacity */
+  --link-unresolved-opacity: 1; /* Unresolved link opacity */
   --link-unresolved-filter: none; /* Unresolved link filter, e.g. hue-rotate */
-  --link-unresolved-decoration-style: solid; /* Unresolved link text decoration style */
+  --link-unresolved-decoration-style: dashed; /* Unresolved link text decoration style */
   --link-unresolved-decoration-color: color-mix(in oklch, var(--color-link) {{ includeTemplate "convert" (list "pct" $t.alpha.scrim_soft) }}, transparent); /* Unresolved link text decoration color */
   --link-external-color: var(--color-link); /* External link text color */
   --link-external-color-hover: var(--color-link-hover); /* External link text color (hover) */

@@ -1,0 +1,177 @@
+{{- $t := .t -}}
+/* SECTION: FEATURES (glue for the settings in settings.css) */
+/* Variables are set inside :where() so a value picked in Style Settings always wins. */
+
+/* SECTION: BASE COLOUR
+ * --chz-base is unset by default, which leaves these invalid, so light.css and
+ * dark.css fall back to the palette. */
+body {
+    --chz-base-10: color-mix(in oklch, var(--chz-base) 96%, var(--mono-100));
+    --chz-base-25: color-mix(in oklch, var(--chz-base) 90%, var(--mono-100));
+    --chz-base-35: color-mix(in oklch, var(--chz-base) 85%, var(--mono-100));
+    --chz-base-40: color-mix(in oklch, var(--chz-base) 75%, var(--mono-100));
+}
+
+/* SECTION: HEADING DIVIDER LINES */
+{{- range list "1" "2" "3" "4" "5" "6" }}
+body.h{{ . }}-l .markdown-rendered h{{ . }},
+body.h{{ . }}-l .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-{{ . }} {
+    border-bottom: var(--border-width) solid var(--background-modifier-border);
+}
+{{- end }}
+
+/* SECTION: LINK UNDERLINES */
+body.chz-no-underline-internal { --link-decoration: none; }
+body.chz-no-underline-external { --link-external-decoration: none; }
+
+/* SECTION: LINE WIDTH (--file-line-width is set in editor.css) */
+body {
+    --chz-wide-width: var(--line-width-wide, 88ch);
+}
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+    max-width: min(var(--file-line-width), var(--chz-max-width, 100%));
+}
+.markdown-preview-view.wide,
+.markdown-source-view.wide {
+    --file-line-width: var(--chz-wide-width);
+}
+.markdown-preview-view.max,
+.markdown-source-view.max {
+    --file-line-width: var(--chz-max-width, 100%);
+}
+
+/* SECTION: ACTIVE LINE AND GUTTER */
+body:where(.active-line-on) {
+    --chz-active-line: var(--active-line-bg, var(--background-modifier-hover));
+}
+body.active-line-on .markdown-source-view.mod-cm6 .cm-line.cm-active {
+    background-color: var(--chz-active-line);
+    box-shadow: -25vw 0 var(--chz-active-line), 25vw 0 var(--chz-active-line);
+}
+.markdown-source-view.mod-cm6 .cm-gutters {
+    background-color: var(--gutter-background, var(--background-primary));
+}
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+    color: var(--line-number-color, var(--text-faint));
+}
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement.cm-active {
+    color: var(--line-number-color-active, var(--text-muted));
+}
+
+/* SECTION: TASKS */
+body.checkbox-circle { --checkbox-radius: 50%; }
+body.checkbox-square { --checkbox-radius: 4px; }
+body.chz-no-strike-lists {
+    --checklist-done-decoration: none;
+    --checklist-done-color: var(--text-normal);
+}
+
+/* SECTION: TAGS */
+body.minimal-unstyled-tags {
+    --tag-background: transparent;
+    --tag-background-hover: transparent;
+    --tag-border-width: 0px;
+    --tag-padding-x: 0;
+    --tag-padding-y: 0;
+    --tag-size: inherit;
+}
+
+/* SECTION: MARKDOWN SYNTAX COLOUR */
+.markdown-source-view.mod-cm6 :is(.cm-formatting-em, .cm-formatting-strong, .cm-formatting-code, .cm-formatting-link, .cm-formatting-strikethrough, .cm-formatting-highlight, .cm-formatting-quote) {
+    color: var(--text-formatting, var(--text-faint));
+}
+
+/* SECTION: BLOCKQUOTES */
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+    font-size: var(--blockquote-size, inherit);
+}
+
+/* SECTION: IMAGES */
+.markdown-rendered img:not(.emoji),
+.markdown-source-view img:not(.emoji) {
+    border-radius: var(--image-radius, 0);
+}
+
+/* SECTION: PROGRESS BARS */
+.markdown-rendered progress[value]::-webkit-progress-value,
+.markdown-source-view progress[value]::-webkit-progress-value {
+    background-color: var(--progress-complete, var(--interactive-accent));
+}
+
+/* SECTION: BASES */
+.bases-embed .bases-toolbar,
+.block-language-base .bases-toolbar {
+    opacity: var(--bases-toolbar-opacity, 1);
+}
+.bases-embed .bases-toolbar:hover,
+.block-language-base .bases-toolbar:hover {
+    opacity: 1;
+}
+
+/* SECTION: TABLES */
+body {
+    --background-table-rows: var(--background-primary-alt);
+}
+body.maximize-tables .markdown-rendered table,
+body.maximize-tables .cm-table-widget table {
+    width: 100%;
+}
+
+/* SECTION: PROPERTIES
+ * --chz-label-width stays invalid until the slider is moved. */
+body {
+    --chz-label-width: calc(var(--metadata-label-width-multiplier) * 1em);
+}
+body:where(.theme-light, .theme-dark) .metadata-container {
+    --metadata-label-width: var(--chz-label-width, {{ mul (index $t.space "2xl") 3 }}px);
+}
+
+/* SECTION: TABS */
+.workspace-tabs:not(.mod-stacked) {
+    --tab-text-color: var(--minimal-tab-text-color, var(--text-muted));
+    --tab-text-color-focused: var(--minimal-tab-text-color, var(--text-muted));
+    --tab-text-color-active: var(--minimal-tab-text-color-active, var(--text-muted));
+    --tab-text-color-focused-active: var(--minimal-tab-text-color-active, var(--text-muted));
+    --tab-text-color-focused-active-current: var(--minimal-tab-text-color-active, var(--text-normal));
+}
+body.colorful-frame {
+    --minimal-tab-text-color-active: var(--text-normal);
+}
+
+/* SECTION: SIDEBARS */
+.tab-names-off .workspace-split:not(.mod-root) {
+    --sidebar-tab-text-display: none;
+}
+.is-tablet .workspace-drawer.mod-left.is-pinned {
+    width: var(--mobile-left-sidebar-width, 280pt);
+    min-width: 150pt;
+}
+.is-tablet .workspace-drawer.mod-right.is-pinned {
+    width: var(--mobile-right-sidebar-width, 240pt);
+    min-width: 150pt;
+}
+
+/* SECTION: TITLES */
+.view-header-title {
+    color: var(--title-color-inactive, var(--text-muted));
+}
+.workspace-leaf.mod-active .view-header-title {
+    color: var(--title-color, var(--text-normal));
+}
+body.minimal-tab-title-hover .view-header-title-container,
+body.minimal-tab-title-hidden .view-header-title-container {
+    opacity: 0;
+}
+body.minimal-tab-title-hover .view-header:hover .view-header-title-container,
+body.minimal-tab-title-visible .view-header-title-container,
+body:is(.minimal-tab-title-hover, .minimal-tab-title-hidden) .view-header-title-container:focus-within {
+    opacity: 1;
+}
+
+/* SECTION: WINDOW AND ADVANCED */
+body.window-title-off .titlebar-text { display: none; }
+body.mobile-toolbar-off .mobile-toolbar { display: none; }
+body.hide-settings-desc .setting-item-description { display: none; }
+body.hide-settings-desc .setting-item:hover:active .setting-item-description { display: block; }

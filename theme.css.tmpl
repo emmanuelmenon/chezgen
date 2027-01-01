@@ -4,38 +4,17 @@
 {{- $dark := includeTemplate "resolve" (dict "data" . "mode" "dark") | fromJson -}}
 
 /*
- *  FILE: $NOTE_DIR/.obsidian/themes/chezmoi
+ *  FILE: $NOTE_DIR/.obsidian/themes/chezgen
  *  REFS:
  *		- https://docs.obsidian.md/css
  */
 
-/* @settings
-name: chezmoi
-id: chezmoi-style-settings
-settings:
--
-    id: chz-no-callouts
-    title: Turn off custom callouts
-    type: class-toggle
--
-    id: chz-no-heading-icons
-    title: Turn off heading icons
-    type: class-toggle
--
-    id: chz-no-capsules
-    title: Turn off field and task capsules
-    type: class-toggle
--
-    id: chz-no-screenplay
-    title: Turn off screenplay styles
-    type: class-toggle
-*/
 
 {{- $ctx := dict "t" $t "light" $light "dark" $dark -}}
 {{- $root := joinPath (env "CODE_DIR") "obsidian/themes/chezgen" }}
 
 /* SECTION: MODULES (chezgen/modules) */
-{{- range list "foundation" "typography" "components" "editor" "plugins" "window" "motion" "light" "dark" "platform" }}
+{{- range list "foundation" "typography" "components" "editor" "plugins" "window" "motion" "light" "dark" "platform" "features" "layout" "rainbow" "settings" }}
 {{ includeTemplate (joinPath $root "modules" (printf "%s.css" .)) $ctx }}
 {{- end }}
 

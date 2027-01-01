@@ -9,14 +9,14 @@
 {{- end -}}
 .theme-light {
   /* SECTION: BASE COLORS */
-  --color-base-00: {{ $light.palette.bg }};
-  --color-base-05: {{ $light.palette.bg }};
-  --color-base-10: {{ $light.palette.bg2 }};
-  --color-base-20: {{ $light.palette.bg2 }};
-  --color-base-25: {{ $light.palette.ui }};
-  --color-base-30: {{ $light.palette.ui }};
-  --color-base-35: {{ $light.palette.ui2 }};
-  --color-base-40: {{ $light.palette.ui3 }};
+  --color-base-00: var(--chz-base, {{ $light.palette.bg }});
+  --color-base-05: var(--chz-base, {{ $light.palette.bg }});
+  --color-base-10: var(--chz-base-10, {{ $light.palette.bg2 }});
+  --color-base-20: var(--chz-base-10, {{ $light.palette.bg2 }});
+  --color-base-25: var(--chz-base-25, {{ $light.palette.ui }});
+  --color-base-30: var(--chz-base-25, {{ $light.palette.ui }});
+  --color-base-35: var(--chz-base-35, {{ $light.palette.ui2 }});
+  --color-base-40: var(--chz-base-40, {{ $light.palette.ui3 }});
   --color-base-50: {{ $light.palette.tx3 }};
   --color-base-60: {{ $light.palette.tx2 }};
   --color-base-70: {{ $light.palette.tx2 }};
@@ -71,15 +71,15 @@
  
   /* SECTION: TEXT FOREGROUND COLORS */
   --text-normal: var(--color-base-100); /* Normal text */
-  --text-muted: var(--color-base-70); /* Muted text */
-  --text-faint: var(--color-base-50); /* Faint text */
+  --text-muted: oklch(from var(--color-base-70) min(l, 0.48) min(c, 0.14) h); /* Muted text */
+  --text-faint: oklch(from var(--color-base-50) min(l, 0.5) min(c, 0.14) h); /* Faint text */
   --text-on-accent: {{ $light.palette.bg }}; /* Text on accent background when accent is dark */
   --text-on-accent-inverted: {{ $light.palette.mono2 }}; /* Text on accent background when accent is light */
   --text-success: var(--color-green); /* Success text */
   --text-warning: var(--color-orange); /* Warning text */
   --text-error: var(--color-red); /* Error text */
-  --text-accent: var(--color-accent); /* Accent text */
-  --text-accent-hover: var(--color-accent-1); /* Accent text (hover) */
+  --text-accent: oklch(from var(--color-accent) min(l, 0.5) min(c, 0.14) h); /* Accent text */
+  --text-accent-hover: oklch(from var(--color-accent-1) min(l, 0.5) min(c, 0.14) h); /* Accent text (hover) */
  
   /* SECTION: TEXT BACKGROUND COLORS */
   --text-selection: color-mix(in oklch, var(--interactive-accent) {{ includeTemplate "convert" (list "pct" $t.alpha.selection) }}, transparent); /* Selected text background */
@@ -107,7 +107,7 @@
   --accent-l: {{ includeTemplate "convert" (list "l" $light.palette.ax1) }}%;
 
   /* SECTION: LINK COLOUR (tx_link) */
-  --color-link: {{ $light.palette.tx_link }};
+  --color-link: oklch(from {{ $light.palette.tx_link }} min(l, 0.5) min(c, 0.14) h);
   --color-link-hover: color-mix(in oklch, var(--color-link) {{ includeTemplate "convert" (list "pct" $t.alpha.text) }}, var(--mono-100));
 
   /* SECTION: ICON COLOURS (icon.jsonc) */

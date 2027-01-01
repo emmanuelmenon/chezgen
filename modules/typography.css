@@ -36,7 +36,7 @@ body {
 	--bold-color: inherit; /* Bold text color */
 	--italic-color: inherit; /* Italic text color */
 	/* SECTION: LINE HEIGHTS */
-	--line-height-normal: {{ $t.leading.body }}; /* Default line height */
+	--line-height-normal: max(1.5, {{ $t.leading.body }}); /* Default line height */
 	--line-height-tight: {{ $t.leading.ui }}; /* Used in search results, tree items, tooltips, and other smaller spaces */
 	/* SECTION: PARAGRAPH SPACING */
 	--heading-spacing: {{ includeTemplate "convert" (list "rem" $t.baseline.heading) }}; /* Spacing above headings */

@@ -1,0 +1,114 @@
+{{- $t := .t -}}
+/* SECTION: RAINBOW COLOURING
+ * One colour scale for headings, folders and tags. Its stops are the theme's rainbow
+ * colours; 12 steps are interpolated between them. Lightness is clamped so that text
+ * stays readable (WCAG 1.4.3). The default mode of each group also applies without
+ * Style Settings, hence the :not() selectors. */
+{{- $stops := list "red" "orange" "yellow" "green" "cyan" "blue" "purple" }}
+{{- range $mode := list (dict "sel" ".theme-light" "fn" "min" "l" "0.5") (dict "sel" ".theme-dark" "fn" "max" "l" "0.76") }}
+{{ $mode.sel }} {
+{{- range $i := until 12 }}
+{{- $pos := mul $i 6 }}
+{{- $a := div $pos 11 }}
+{{- $b := min (add $a 1) 6 }}
+{{- $mix := div (mul (mod $pos 11) 100) 11 }}
+    --chz-scale-{{ add $i 1 }}: oklch(from color-mix(in oklch, var(--color-{{ index $stops (int $b) }}) {{ $mix }}%, var(--color-{{ index $stops (int $a) }})) {{ $mode.fn }}(l, {{ $mode.l }}) min(c, 0.14) h);
+{{- end }}
+}
+{{- end }}
+
+/* SECTION: HEADINGS, EVERY LEVEL DIFFERS (default) */
+body:where(:not(.chz-h-off, .chz-h-top, .chz-h-section)) {
+{{- range $l, $n := list 1 3 5 7 9 11 }}
+    --h{{ add $l 1 }}-color: var(--chz-scale-{{ $n }});
+{{- end }}
+}
+
+/* SECTION: HEADINGS BY H1 SECTION
+ * Counts the H1s that Obsidian has rendered; supports 24 per note. */
+{{- range $k := until 24 }}
+{{- $n := add $k 1 }}
+{{- $c := add (mod (mul $k 2) 11) 1 }}
+body.chz-h-section .markdown-preview-sizer > :nth-child({{ $n }} of .el-h1),
+body.chz-h-section .markdown-preview-sizer > :nth-child({{ $n }} of .el-h1) ~ *,
+body.chz-h-section .markdown-source-view.mod-cm6 .cm-content > :nth-child({{ $n }} of .HyperMD-header-1),
+body.chz-h-section .markdown-source-view.mod-cm6 .cm-content > :nth-child({{ $n }} of .HyperMD-header-1) ~ * {
+    --h1-color: var(--chz-scale-{{ $c }});
+    --h2-color: var(--chz-scale-{{ $c }});
+    --h3-color: var(--chz-scale-{{ $c }});
+    --h4-color: var(--chz-scale-{{ $c }});
+    --h5-color: var(--chz-scale-{{ $c }});
+    --h6-color: var(--chz-scale-{{ $c }});
+}
+body.chz-h-top .markdown-preview-sizer > :nth-child({{ $n }} of .el-h1),
+body.chz-h-top .markdown-source-view.mod-cm6 .cm-content > :nth-child({{ $n }} of .HyperMD-header-1) {
+    --h1-color: var(--chz-scale-{{ $c }});
+}
+{{- end }}
+
+/* Dialogs and screenplays keep their own colours */
+body:not(.chz-h-off) :is(.modal, .screenplay),
+body:not(.chz-h-off) :is(.modal, .screenplay) > * {
+{{- range $l := list 1 2 3 4 5 6 }}
+    --h{{ $l }}-color: initial;
+{{- end }}
+}
+
+/* SECTION: FOLDERS AND TAGS, BY TOP-LEVEL ITEM (default)
+ * Steps 1, 3, 5 … then 2, 4, 6 …, so neighbours differ clearly. */
+{{- range $k := until 12 }}
+{{- $n := add $k 1 }}
+{{- $c := add (mod (mul $k 2) 12) (mod (div $k 6) 2) 1 }}
+body:where(:not(.chz-f-off, .chz-f-levels)) :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > :nth-child(12n + {{ $n }} of .nav-folder) {
+    --chz-folder: var(--chz-scale-{{ $c }});
+}
+body:where(:not(.chz-t-off, .chz-t-levels)) .tag-container > div > :nth-child(12n + {{ $n }} of .tree-item) {
+    --chz-tag: var(--chz-scale-{{ $c }});
+}
+{{- end }}
+
+/* Notebook Navigator renders a flat, virtualised list, so top-level rows are the ones
+ * whose path or tag has no slash. Rows below them inherit through the sibling selector. */
+{{- range $k := until 24 }}
+{{- $n := add $k 1 }}
+{{- $c := add (mod (mul $k 2) 12) (mod (div $k 6) 2) 1 }}
+{{- $folder := `:has(> [data-drag-type="folder"][data-path]:not([data-path*="/"], .nn-shortcut-item))` }}
+{{- $tag := `:has(> [data-drag-type="tag"][data-tag]:not([data-tag*="/"], .nn-shortcut-item))` }}
+body:where(:not(.chz-f-off, .chz-f-levels)) .nn-virtual-nav-item.nn-virtual-nav-item:nth-child({{ $n }} of {{ $folder }}),
+body:where(:not(.chz-f-off, .chz-f-levels)) .nn-virtual-nav-item:nth-child({{ $n }} of {{ $folder }}) ~ .nn-virtual-nav-item {
+    --chz-folder: var(--chz-scale-{{ $c }});
+}
+body:where(:not(.chz-t-off, .chz-t-levels)) .nn-virtual-nav-item.nn-virtual-nav-item:nth-child({{ $n }} of {{ $tag }}),
+body:where(:not(.chz-t-off, .chz-t-levels)) .nn-virtual-nav-item:nth-child({{ $n }} of {{ $tag }}) ~ .nn-virtual-nav-item {
+    --chz-tag: var(--chz-scale-{{ $c }});
+}
+{{- end }}
+
+/* SECTION: FOLDERS AND TAGS, BY DEPTH */
+{{- $depth := ".nav-folder:not(.mod-root)" }}
+{{- $tagDepth := ".tree-item" }}
+{{- $fsel := $depth }}
+{{- $tsel := $tagDepth }}
+{{- range $l, $c := list 1 3 5 7 9 11 }}
+body.chz-f-levels .nav-files-container {{ $fsel }} { --chz-folder: var(--chz-scale-{{ $c }}); }
+body.chz-t-levels .tag-container {{ $tsel }} { --chz-tag: var(--chz-scale-{{ $c }}); }
+body.chz-f-levels .nn-navitem[data-drag-type="folder"][data-level="{{ $l }}"] { --chz-folder: var(--chz-scale-{{ $c }}); }
+body.chz-t-levels .nn-navitem[data-drag-type="tag"][data-level="{{ $l }}"] { --chz-tag: var(--chz-scale-{{ $c }}); }
+{{- $fsel = printf "%s %s" $fsel $depth }}
+{{- $tsel = printf "%s %s" $tsel $tagDepth }}
+{{- end }}
+
+/* SECTION: APPLY FOLDER AND TAG COLOURS
+ * Selected rows are left alone so their own contrast is kept. */
+body:not(.chz-f-off) .nav-folder-title:not(.is-active, .is-selected) {
+    color: var(--chz-folder, var(--nav-item-color));
+}
+body:not(.chz-t-off) .tag-container .tree-item-self:not(.is-active, .is-selected) {
+    color: var(--chz-tag, var(--nav-item-color));
+}
+body:not(.chz-f-off) .nn-navitem[data-drag-type="folder"]:not(.nn-selected) :is(.nn-navitem-name, .nn-navitem-icon):not(.nn-has-custom-color) {
+    color: var(--chz-folder, var(--nn-theme-navitem-name-color));
+}
+body:not(.chz-t-off) .nn-navitem[data-drag-type="tag"]:not(.nn-selected) :is(.nn-navitem-name, .nn-navitem-icon):not(.nn-has-custom-color) {
+    color: var(--chz-tag, var(--nn-theme-navitem-name-color));
+}

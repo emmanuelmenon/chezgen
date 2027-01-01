@@ -1,0 +1,2626 @@
+/*
+ *  FILE: $NOTE_DIR/.obsidian/themes/chezmoi
+ *  REFS:
+ *		- https://docs.obsidian.md/css
+ */
+
+/* @settings
+name: chezmoi
+id: chezmoi-style-settings
+settings:
+-
+    id: chz-no-callouts
+    title: Turn off custom callouts
+    type: class-toggle
+-
+    id: chz-no-heading-icons
+    title: Turn off heading icons
+    type: class-toggle
+-
+    id: chz-no-capsules
+    title: Turn off field and task capsules
+    type: class-toggle
+-
+    id: chz-no-screenplay
+    title: Turn off screenplay styles
+    type: class-toggle
+*/
+
+body {
+/* SECTION: FOUNDATION */
+
+    --accent-color: var(--color-accent);
+
+  	/* SECTION: Radius & Border */
+	/* Square everywhere: follows border.radius ($radius.none) */
+  	--border-width: 1px;
+	--radius-s: 0px;
+	--radius-m: 0px;
+  	--radius-l: 0px;
+   	--radius-xl: 0px;
+
+	
+	/* SECTION: Cursor & Icons */
+	--cursor: default; /* Cursor for interactive elements */
+	--cursor-link: crosshair; /* Cursor for links */
+	--icon-size: var(--icon-m); /* Shorthand for icon width and length */
+	--icon-stroke: var(--icon-m-stroke-width); /* Shorthand for icon stroke width */
+	--icon-opacity: 0.87; /* Icon opacity */
+	--icon-opacity-hover: 1; /* Icon opacity (hovered) */
+	--icon-opacity-active: 1; /* Icon opacity (active) */
+	--clickable-icon-radius: var(--radius-s); /* Clickable icon button radius */
+  
+	/* size */
+	--icon-xs: 12px;
+	--icon-s: 16px;
+	--icon-m: 20px;
+	--icon-l: 24px;
+	--icon-xl: 32px;
+
+	/* stroke */
+	--icon-xs-stroke-width: 2px;
+	--icon-s-stroke-width: 2px;
+	--icon-m-stroke-width: 2px;
+	--icon-l-stroke-width: 1px;
+	--icon-xl-stroke-width: 1px;
+
+	 
+	/* SECTION: Layers */
+	--layer-cover: 5;
+	--layer-sidedock: 10;
+	--layer-status-bar: 15;
+	--layer-popover: 30;
+	--layer-slides: 45;
+	--layer-modal: 50;
+	--layer-notice: 60;
+	--layer-menu: 65;
+	--layer-tooltip: 70;
+	--layer-dragged-item: 80;
+
+	/* SECTION: Spacing  */
+	--size-2-1: 2px;
+	--size-2-2: 4px;
+	--size-2-3: 6px;
+	--size-4-1: 4px;
+	--size-4-2: 8px;
+	--size-4-3: 12px;
+	--size-4-4: 16px;
+	--size-4-5: 20px;
+	--size-4-6: 24px;
+	--size-4-8: 32px;
+	--size-4-9: 36px;
+	--size-4-12: 48px;
+	--size-4-16: 64px;
+	--size-4-18: 72px;
+
+	/* SECTION: Typography  */
+	/* Fonts */
+	--font-interface-theme: "TT Gertika Variable"; /* Font used for UI elements */
+	--font-text-theme: "TT Rationalist VF"; /* Font used for text in the editor */
+	--font-monospace-theme: "Monofuki Nerd Font"; /* Font used for monospaced content such as code blocks and inline code */
+	
+	/* Body size */
+	--font-text-size: 16px; /* Editor font size. Defined by the user under Appearance settings. */
+	--font-smallest: 0.6875em;
+	--font-smaller: 0.6875em;
+	--font-small: 0.8438em;
+
+	/* UI size */
+	--font-ui-smaller: 12.44px;
+	--font-ui-small: 12.44px;
+	--font-ui-medium: 14px;
+	--font-ui-large: 15.75px;
+	
+	/* Font weight */
+	--font-thin: 100;
+	--font-extralight: 200;
+	--font-light: 300;
+	--font-normal: 400;
+	--font-medium: 500;
+	--font-semibold: 600;
+	--font-bold: 700;
+	--font-extrabold: 800;
+	--font-black: 900;
+
+	/* Text formatting */
+	--font-weight: var(--font-normal); /* Regular text weight */
+	--bold-modifier: 300; /* Added weight for bolded text */
+	--bold-weight: calc(var(--font-weight) + var(--bold-modifier)); /* Bold text font weight */
+	--bold-color: inherit; /* Bold text color */
+	--italic-color: inherit; /* Italic text color */
+	/* Line heights */
+	--line-height-normal: 1.5; /* Default line height */
+	--line-height-tight: 1.35; /* Used in search results, tree items, tooltips, and other smaller spaces */
+	/* Paragraph spacing */
+	--heading-spacing: 2.5rem; /* Spacing above headings */
+	--p-spacing: 1rem; /* Spacing between paragraphs */
+ 
+  /* ==================== COMPONENTS ==================== */
+ 
+  /* SECTION: Button  */
+  --button-radius: var(--input-radius); /* Button radius */
+ 
+  /* SECTION: Checkbox  */
+  --checkbox-radius: var(--radius-s); /* Radius */
+  --checkbox-size: var(--font-preferred-size); /* Height and width */
+  --checkbox-marker-color: var(--background-primary); /* Marker color for the check itself */
+  --checkbox-color: var(--interactive-accent); /* Background color */
+  --checkbox-color-hover: var(--interactive-accent-hover); /* Background color (hover) */
+  --checkbox-border-color: var(--text-faint); /* Unchecked border color */
+  --checkbox-border-color-hover: var(--text-muted); /* Unchecked border color (hover) */
+  --checklist-done-decoration: line-through; /* Checked text decoration */
+  --checklist-done-color: var(--text-muted); /* Checked text color */
+  --checkbox-margin-inline-start: 0.5em; /* start margin */
+ 
+  /* SECTION: Color input  */
+  --swatch-radius: var(--radius-m);
+  --swatch-width: 1.25em;
+  --swatch-height: 1.25em;
+  --swatch-shadow: inset 0 0 0 1px color-mix(in oklch, var(--mono-100) 16%, transparent); /* Color swatch shadow */
+
+ 
+  /* SECTION: Dialog  */
+  --dialog-width: 512px; /* Dialog default width */
+  --dialog-max-width: 80vw; /* Dialog maximum width */
+  --dialog-max-height: 85vh; /* Dialog maximum height */
+ 
+  /* SECTION: Dragging  */
+ 
+  /* SECTION: Dropdowns  */
+  --dropdown-background: var(--interactive-normal); /* Background color */
+  --dropdown-background-blend-mode: hard-light, normal; /* Background blend mode */
+  --dropdown-background-hover: var(--interactive-hover); /* Background color (hover) */
+  --dropdown-background-position: var(--inset-end) var(--dropdown-icon-inset) top 50%, var(--inset-end) 0.125em top 50%, 0 0; /* Background position */
+  --dropdown-background-size: var(--dropdown-icon-width) auto, 2em 2em, 100%; /* Background size */
+  --dropdown-padding: 0 var(--dropdown-padding-end) 0 var(--dropdown-padding-start); /* Padding */
+ 
+  /* SECTION: Indentation guides  */
+  --indentation-guide-width: var(--border-width); /* Indentation guide border width */
+  --indentation-guide-width-active: var(--border-width); /* Indentation guide border width (active) */
+  --indentation-guide-color: color-mix(in oklch, var(--mono-100) 12%, transparent); /* Indentation guide border color */
+  --indentation-guide-color-active: color-mix(in oklch, var(--mono-100) 32%, transparent); /* Indentation guide border color (active) */
+  --indentation-guide-editing-indent: 0.75em; /* Width of the indent in edit mode */
+  --indentation-guide-reading-indent: -0.75em; /* Width of the indent in read mode */
+  --indentation-guide-source-indent: 0.125em; /* Width of the indent in source mode */
+ 
+  /* SECTION: Modal  */
+  --modal-background: var(--background-primary); /* Modal background color */
+  --modal-width: 90vw; /* Modal default width */
+  --modal-height: 85vh; /* Modal default height */
+  --modal-max-width: 1250px; /* Modal maximum width */
+  --modal-max-height: 1000px; /* Modal maximum height */
+  --modal-max-width-narrow: 800px; /* Narrow modal maximum width */
+  --modal-border-width: var(--border-width); /* Modal border thickness */
+  --modal-border-color: var(--background-modifier-border-hover); /* Modal border color */
+  --modal-radius: var(--radius-l); /* Modal radius */
+  --modal-community-sidebar-width: 262px; /* Community plugin/theme sidebar width */
+ 
+  /* SECTION: Multi-select  */
+  --pill-color: var(--text-muted); /* Pill text color */
+  --pill-color-hover: var(--text-normal); /* Pill text color (hover) */
+  --pill-color-remove: var(--text-faint); /* Pill text color when removing */
+  --pill-color-remove-hover: var(--text-accent); /* Pill text color when removing (hover) */
+  --pill-decoration: none; /* Pill text decoration */
+  --pill-decoration-hover: none; /* Pill text decoration (hover) */
+  --pill-background: transparent; /* Pill background color */
+  --pill-background-hover: transparent; /* Pill background color (hover) */
+  --pill-border-color: var(--background-modifier-border); /* Pill border color */
+  --pill-border-color-hover: var(--background-modifier-border-hover); /* Pill border color (hover) */
+  --pill-border-width: var(--border-width); /* Pill border width */
+  --pill-padding-x: 0.5em; /* Pill left/right padding */
+  --pill-padding-y: 0.25em; /* Pill top/bottom padding */
+  --pill-radius: var(--radius-m); /* Pill corner radius */
+  --pill-weight: inherit; /* Pill font weight */
+ 
+  /* SECTION: Navigation  */
+  --nav-item-size: var(--font-ui-small); /* Nav item font size */
+  --nav-item-color: var(--text-muted); /* Nav item text color */
+  --nav-item-color-hover: var(--text-normal); /* Nav item text color (hover) */
+  --nav-item-color-active: var(--text-normal); /* Nav item text color (active) */
+  --nav-item-color-selected: var(--text-normal); /* Nav item text color (selected) */
+  --nav-item-color-highlighted: var(--text-accent); /* Nav item text color (highlighted) */
+  --nav-item-background-hover: var(--background-modifier-hover); /* Nav item background color (hover) */
+  --nav-item-background-active: var(--background-modifier-hover); /* Nav item background color (active) */
+  --nav-item-background-selected: color-mix(in oklch, var(--color-accent) 16%, transparent); /* Nav item background color (selected) */
+  --nav-item-padding: var(--size-4-1) var(--size-4-2) var(--size-4-1) var(--size-4-6); /* Nav item padding */
+  --nav-item-parent-padding: var(--nav-item-padding); /* Nav item padding for parent elements */
+  --nav-item-children-padding-start: var(--size-2-2); /* Nav item children start padding */
+  --nav-item-children-margin-start: var(--size-4-3); /* Nav item children start margin */
+  --nav-item-weight: inherit; /* Nav item font weight */
+  --nav-item-weight-hover: inherit; /* Nav item font weight (hover) */
+  --nav-item-weight-active: inherit; /* Nav item font weight (active) */
+  --nav-item-white-space: pre; /* Nav item white-space */
+  --nav-indentation-guide-width: var(--indentation-guide-width); /* Nav item indentation guide border width */
+  --nav-indentation-guide-color: var(--indentation-guide-color); /* Nav item indentation guide border color */
+  --nav-collapse-icon-color: var(--collapse-icon-color); /* Nav item collapse chevron color */
+  --nav-collapse-icon-color-collapsed: var(--text-faint); /* Nav item collapse chevron color (collapsed) */
+  /* Navigation headings */
+  --nav-heading-color: var(--text-normal); /* Nav heading text color */
+  --nav-heading-color-hover: var(--text-normal); /* Nav heading text color (hover) */
+  --nav-heading-color-collapsed: var(--text-faint); /* Collapsed nav heading text color */
+  /* --nav-heading-color-colapsed-hover: ; */ /* Collapsed nav heading text color (hover) */ /* no global default in Obsidian 1.16.2 */
+  --nav-heading-weight: var(--font-medium); /* Nav heading font weight */
+  --nav-heading-weight-hover: var(--font-medium); /* Nav heading font weight (hover) */
+ 
+  /* SECTION: Popover  */
+  --popover-width: 512px; /* Popover default width */
+  --popover-height: 410px; /* Popover default height */
+  --popover-max-height: 85vh; /* Popover maximum height */
+  --popover-font-size: var(--font-preferred-size); /* Popover font size */
+  --popover-pdf-width: 512px; /* PDF file preview width */
+  --popover-pdf-height: 410px; /* PDF file preview height */
+ 
+  /* SECTION: Prompt  */
+  --prompt-input-height: 44px; /* Prompt input height */
+  --prompt-width: 640px; /* Prompt width */
+  --prompt-max-width: 80vw; /* Prompt max width (for narrow windows) */
+  --prompt-max-height: 85vh; /* Prompt max height */
+  --prompt-border-width: var(--border-width); /* Prompt border width */
+  --prompt-border-color: var(--background-modifier-border-hover); /* Prompt border color */
+ 
+  /* SECTION: Slider  */
+  /* --slider-thumb-border-width: ; */ /* Slider thumb border width */ /* no global default in Obsidian 1.16.2 */
+  /* --slider-thumb-border-color: ; */ /* Slider thumb border color */ /* no global default in Obsidian 1.16.2 */
+  --slider-thumb-height: 16px; /* Slider thumb height */
+  --slider-thumb-width: 16px; /* Slider thumb width */
+  /* --slider-thumb-y: ; */ /* Slider thumb Y position */ /* no global default in Obsidian 1.16.2 */
+  --slider-thumb-radius: var(--radius-xl); /* Slider thumb radius */
+  --slider-track-background: var(--background-modifier-border-hover); /* Slider track background color */
+  --slider-track-height: 2px; /* Slider track height and border radius */
+ 
+  /* SECTION: Tabs  */
+  --tab-background-active: var(--background-primary); /* Tab background color (active tab) */
+  --tab-text-color: var(--text-faint); /* Tab text color */
+  --tab-text-color-active: var(--text-muted); /* Tab text color (non-focused window, active) */
+  --tab-text-color-focused: var(--text-muted); /* Tab text color (focused window) */
+  --tab-text-color-focused-active: var(--text-muted); /* Tab text color (focused window, active) */
+  --tab-text-color-focused-highlighted: var(--text-accent); /* Tab text color (focused window, highlighted) */
+  --tab-text-color-focused-active-current: var(--text-normal); /* Tab text color (focused window, current tab) */
+  --tab-font-size: var(--font-ui-small); /* Tab font size */
+  --tab-font-weight: inherit; /* Tab font weight */
+  --tab-container-background: var(--background-secondary); /* Tab container background color */
+  --tab-divider-color: var(--background-modifier-border-hover); /* Tab divider color */
+  --tab-outline-color: var(--divider-color); /* Tab outline color */
+  --tab-outline-width: var(--border-width); /* Tab outline width */
+  --tab-curve: var(--radius-m); /* Tab curve radius */
+  --tab-radius: var(--radius-m); /* Tab outer radius */
+  --tab-radius-active: var(--radius-m) var(--radius-m) 0 0; /* Tab outer radius (active tab) */
+  --tab-width: 262px; /* Tab default width */
+  --tab-max-width: 328px; /* Tab maximum width */
+  
+  /* Tab stacks */
+  --tab-stacked-pane-width: 800px; /* Stacked pane width */
+  --tab-stacked-header-width: var(--header-height); /* Stacked header width */
+  --tab-stacked-font-size: var(--font-ui-small); /* Stacked tab font size */
+  --tab-stacked-font-weight: var(--font-normal); /* Stacked tab font weight */
+  --tab-stacked-text-align: start; /* Stacked tab text alignment */
+  --tab-stacked-text-transform: rotate(0deg); /* Stacked tab text transform */
+  --tab-stacked-text-writing-mode: vertical-lr; /* Stacked tab text writing mode */
+ 
+  /* SECTION: Text input  */
+  --input-height: 44px; /* Input height */
+  --input-radius: var(--radius-m); /* Input radius */
+  --input-font-weight: var(--font-normal); /* Input font weight */
+  --input-border-width: var(--border-width); /* Input border width */
+ 
+  /* SECTION: Toggle  */
+  --toggle-border-width: var(--border-width); /* Toggle border width */
+  --toggle-width: 44px; /* Toggle width */
+  --toggle-radius: var(--radius-xl); /* Toggle radius */
+  --toggle-thumb-radius: var(--radius-xl); /* Toggle thumb radius */
+  --toggle-thumb-height: 16px; /* Toggle thumb height */
+  --toggle-thumb-width: 16px; /* Toggle thumb width */
+  --toggle-s-border-width: var(--border-width); /* Small toggle border width */
+  --toggle-s-width: 32px; /* Small toggle width */
+  --toggle-s-thumb-height: 12px; /* Small toggle thumb height */
+  --toggle-s-thumb-width: 12px; /* Small toggle thumb width */
+ 
+  /* ==================== EDITOR ==================== */
+ 
+  /* SECTION: Bases  */
+  /* Base container */
+  --bases-header-border-width: 0 0 var(--border-width) 0; /* Width of border around the header area */
+  --bases-header-height: 40px; /* Height of the base header area that contains the toolbar */
+  --bases-header-padding-start: 2px; /* Start padding (left in LTR mode) */
+  --bases-header-padding-end: 2px; /* End padding (right in LTR mode) */
+  --bases-toolbar-label-display: block; /* Display of toolbar button labels */
+  --bases-toolbar-badge-display: none; /* Display of toolbar number badges */
+  --bases-embed-border-width: 0px; /* Border width around base view when embedded */
+  --bases-embed-border-color: var(--background-modifier-border); /* Border color around base view when embedded */
+  --bases-embed-border-radius: var(--radius-s); /* Radius around base view when embedded */
+  --bases-filter-menu-width: 512px; /* Width of the filter menu */
+  /* Table view */
+  --bases-table-container-border-width: var(--border-width);
+  --bases-table-container-border-radius: var(--radius-s);
+  --bases-table-header-weight: var(--font-weight);
+  --bases-table-header-color: var(--text-muted);
+  --bases-table-header-icon-display: flex;
+  --bases-table-header-background: var(--background-primary);
+  --bases-table-header-background-hover: var(--background-modifier-hover);
+  --bases-table-header-sort-mask: linear-gradient(to left, transparent var(--size-4-6), black var(--size-4-6));
+  --bases-table-border-color: var(--table-border-color);
+  --bases-table-column-border-width: var(--border-width);
+  --bases-table-row-border-width: var(--border-width);
+  --bases-table-row-background-hover: var(--table-row-background-hover);
+  --bases-table-row-height: 32px;
+  /* --bases-table-text-size: ; */ /* no global default in Obsidian 1.16.2 */
+  --bases-table-column-max-width: 262;
+  --bases-table-column-min-width: 40;
+  --bases-table-cell-radius-active: var(--radius-s);
+  --bases-table-cell-shadow-active: 0 0 0 2px var(--background-modifier-border-focus);
+  --bases-table-cell-background-active: var(--background-primary);
+  --bases-table-cell-background-disabled: var(--background-primary-alt);
+  /* Cards view */
+  --bases-cards-container-background: transparent;
+  --bases-cards-background: var(--background-primary);
+  --bases-cards-cover-background: var(--background-primary-alt);
+  --bases-cards-scale: 1;
+  /* --bases-cards-group-padding: ; */ /* no global default in Obsidian 1.16.2 */
+  --bases-cards-line-height: 24px;
+  --bases-cards-border-width: var(--border-width);
+  --bases-cards-shadow: 0 0 0 1px var(--background-modifier-border);
+  --bases-cards-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover);
+ 
+  /* SECTION: Block  */
+  --embed-block-shadow-hover: 0 0 0 1px var(--background-modifier-border), inset 0 0 0 1px var(--background-modifier-border); /* Hover shadow for rendered embed blocks in Live Preview */
+ 
+  /* SECTION: Blockquote  */
+  --blockquote-background-color: transparent; /* Blockquote background color */
+  --blockquote-border-thickness: 2px; /* Blockquote left border thickness */
+  --blockquote-border-color: var(--interactive-accent); /* Blockquote left border color */
+  --blockquote-font-style: normal; /* Blockquote font style (e.g. normal, italic) */
+  --blockquote-color: inherit; /* Blockquote text color */
+ 
+  /* SECTION: Callout  */
+  /* --callout-color and --callout-icon are normally set per type, e.g. .callout[data-callout="my-type"] */
+  /* --callout-color: ; */ /* Callout background color. Accepts any valid CSS color, for example a hex code (#000000) or an rgb() value */ /* no global default in Obsidian 1.16.2 */
+  /* --callout-icon: ; */ /* Callout icon. Accepts an icon ID from lucide.dev, or an SVG element */ /* no global default in Obsidian 1.16.2 */
+  --callout-border-width: var(--border-width); /* Callout border width */
+  --callout-border-opacity: 0.04; /* Callout border opacity */
+  --callout-padding: var(--size-4-4); /* Callout padding */
+  --callout-radius: var(--radius-m); /* Callout radius */
+  --callout-blend-mode: var(--highlight-mix-blend-mode); /* Callout blend mode, allows color mixing for nested callouts */
+  --callout-title-color: inherit; /* Callout title text color */
+  --callout-title-padding: 0; /* Callout title padding */
+  --callout-title-size: inherit; /* Callout title font size */
+  --callout-title-weight: calc(var(--font-weight) + var(--bold-modifier)); /* Callout title weight */
+  --callout-content-padding: 0; /* Callout content padding */
+  --callout-content-background: transparent; /* Callout content background color */
+  /* Type colors */
+  --callout-bug: var(--color-red); /* Color for: bug */
+  --callout-default: var(--color-blue); /* Color for: default, note */
+  --callout-error: var(--color-red); /* Color for: error, danger */
+  --callout-example: var(--color-purple); /* Color for: example */
+  --callout-fail: var(--color-red); /* Color for: fail, failure, missing */
+  --callout-important: var(--color-cyan); /* Color for: important */
+  --callout-info: var(--color-blue); /* Color for: info */
+  --callout-question: var(--color-orange); /* Color for: question, help, faq */
+  --callout-success: var(--color-green); /* Color for: success, check, done */
+  --callout-summary: var(--color-cyan); /* Color for: summary, abstract, tldr */
+  --callout-tip: var(--color-cyan); /* Color for: tip, hint */
+  --callout-todo: var(--color-blue); /* Color for: todo */
+  --callout-warning: var(--color-orange); /* Color for: warning, caution, attention */
+  --callout-quote: var(--text-muted); /* Color for: quote, cite */
+ 
+  /* SECTION: Code  */
+  --code-background: var(--background-primary-alt); /* Code background color */
+  --code-white-space: pre-wrap; /* Code white-space */
+  --code-size: var(--font-small); /* Code font size */
+  /* Syntax highlighting */
+  --code-normal: var(--text-normal); /* Non-highlighted syntax */
+  --code-comment: var(--text-faint); /* Comments */
+  --code-function: var(--color-orange); /* Functions */
+  --code-important: var(--color-red); /* Important, regex */
+  --code-keyword: var(--color-green); /* Keywords */
+  --code-operator: var(--text-muted); /* Operators */
+  --code-property: var(--color-blue); /* Properties */
+  --code-punctuation: var(--text-muted); /* Punctuation */
+  --code-string: var(--color-cyan); /* Strings */
+  --code-tag: var(--color-yellow); /* Tags, symbols, constants */
+  --code-value: var(--color-purple); /* Values */
+ 
+  /* SECTION: Embed  */
+  --embed-max-height: 4000px; /* Embed max height */
+  --embed-canvas-max-height: 410px; /* Embedded Canvas element max height */
+  --embed-background: inherit; /* Embed background color */
+  --embed-border-end: none; /* Embed end border, shorthand property */
+  --embed-border-start: 2px solid var(--interactive-accent); /* Embed start border, shorthand property */
+  --embed-border-top: none; /* Embed top border, shorthand property */
+  --embed-border-bottom: none; /* Embed bottom border, shorthand property */
+  --embed-padding: 0 0 0 var(--size-4-6); /* Embedd padding */
+  --embed-font-style: inherit; /* Embed font-style */
+ 
+  /* SECTION: File  */
+  --file-line-width: 75ch; /* Width of a line when readable line width is turned on */
+  --file-folding-offset: 24px; /* Width of the line offset for fold indicators */
+  --file-margins: var(--file-margins-y) var(--file-margins-x); /* File margins */
+  --file-header-font-size: var(--font-ui-small); /* File header font size */
+  --file-header-font-weight: var(--font-normal); /* File header font weight */
+  --file-header-border: var(--border-width) solid transparent; /* File header border-bottom property */
+  --file-header-justify: start; /* File header text alignment, uses justify-content */
+ 
+  /* SECTION: Footnote  */
+  --footnote-size: var(--font-smaller); /* Footnote font size */
+ 
+  /* SECTION: Headings  */
+  --heading-formatting: var(--text-faint); /* Text color for Markdown heading depth syntax */
+  --h1-color: inherit; /* H1 text color */
+  --h2-color: inherit; /* H2 text color */
+  --h3-color: inherit; /* H3 text color */
+  --h4-color: inherit; /* H4 text color */
+  --h5-color: inherit; /* H5 text color */
+  --h6-color: inherit; /* H6 text color */
+  --h1-font: "TT Rationalist VF"; /* H1 font family */
+  --h2-font: "TT Rationalist VF"; /* H2 font family */
+  --h3-font: "TT Rationalist VF"; /* H3 font family */
+  --h4-font: "TT Rationalist VF"; /* H4 font family */
+  --h5-font: "TT Rationalist VF"; /* H5 font family */
+  --h6-font: "TT Rationalist VF"; /* H6 font family */
+  --h1-line-height: 1.2; /* H1 line height */
+  --h2-line-height: 1.2; /* H2 line height */
+  --h3-line-height: 1.35; /* H3 line height */
+  --h4-line-height: 1.35; /* H4 line height */
+  --h5-line-height: var(--line-height-normal); /* H5 line height */
+  --h6-line-height: var(--line-height-normal); /* H6 line height */
+  --h1-size: 2.4413em; /* H1 font size */
+  --h2-size: 1.9531em; /* H2 font size */
+  --h3-size: 1.5625em; /* H3 font size */
+  --h4-size: 1.25em; /* H4 font size */
+  --h5-size: 1.1875em; /* H5 font size */
+  --h6-size: 1em; /* H6 font size */
+  --h1-style: normal; /* H1 font style */
+  --h2-style: normal; /* H2 font style */
+  --h3-style: normal; /* H3 font style */
+  --h4-style: normal; /* H4 font style */
+  --h5-style: normal; /* H5 font style */
+  --h6-style: normal; /* H6 font style */
+  --h1-variant: normal; /* H1 font variant */
+  --h2-variant: normal; /* H2 font variant */
+  --h3-variant: normal; /* H3 font variant */
+  --h4-variant: normal; /* H4 font variant */
+  --h5-variant: normal; /* H5 font variant */
+  --h6-variant: normal; /* H6 font variant */
+  --h1-weight: 700; /* H1 font weight */
+  --h2-weight: 700; /* H2 font weight */
+  --h3-weight: 700; /* H3 font weight */
+  --h4-weight: 700; /* H4 font weight */
+  --h5-weight: 700; /* H5 font weight */
+  --h6-weight: 700; /* H6 font weight */
+ 
+  /* SECTION: Horizontal rule  */
+  --hr-color: var(--background-modifier-border); /* Horizontal rule border color */
+  --hr-thickness: 2px; /* Horizontal rule border thickness */
+ 
+  /* SECTION: Inline title  */
+  --inline-title-color: var(--h1-color); /* Inline title text color */
+  --inline-title-font: var(--h1-font); /* Inline title font family */
+  --inline-title-line-height: var(--h1-line-height); /* Inline title line height */
+  --inline-title-size: var(--h1-size); /* Inline title font size */
+  --inline-title-style: var(--h1-style); /* Inline title font style */
+  --inline-title-variant: var(--h1-variant); /* Inline title font variant */
+  --inline-title-weight: var(--h1-weight); /* Inline title font weight */
+ 
+  /* SECTION: Link  */
+  --link-color: var(--color-link); /* Resolved link text color */
+  --link-color-hover: var(--color-link-hover); /* Resolved link text color (hover) */
+  --link-decoration: underline; /* Resolved link text decoration */
+  --link-decoration-hover: underline; /* Resolved link text decoration (hover) */
+  --link-decoration-thickness: auto; /* Resolved link text decoration thickness */
+  --link-weight: var(--font-weight); /* Link font weight */
+  --link-unresolved-color: var(--color-link); /* Unresolved link text color */
+  --link-unresolved-opacity: 0.72; /* Unresolved link opacity */
+  --link-unresolved-filter: none; /* Unresolved link filter, e.g. hue-rotate */
+  --link-unresolved-decoration-style: solid; /* Unresolved link text decoration style */
+  --link-unresolved-decoration-color: color-mix(in oklch, var(--color-link) 32%, transparent); /* Unresolved link text decoration color */
+  --link-external-color: var(--color-link); /* External link text color */
+  --link-external-color-hover: var(--color-link-hover); /* External link text color (hover) */
+  --link-external-decoration: underline; /* External link text decoration */
+  --link-external-decoration-hover: underline; /* External link text decoration (hover) */
+ 
+  /* SECTION: List  */
+  --list-indent: calc(var(--indent-unit) * var(--indent-size)); /* Indentation width for nested items */
+  --list-indent-editing: 0.75em; /* Indent width in Live Preview */
+  --list-indent-source: 0; /* Indent width in source mode */
+  --list-spacing: 4px; /* Vertical spacing between list items */
+  --list-marker-color: var(--text-faint); /* Marker color */
+  --list-marker-color-hover: var(--text-muted); /* Marker color (hover) */
+  --list-marker-color-collapsed: var(--text-accent); /* Marker color for collapsed items */
+  --list-bullet-border: none; /* Bullet border */
+  --list-bullet-end-padding: 20px; /* Padding after the bullet */
+  --list-bullet-radius: 0px; /* Bullet radius */
+  --list-bullet-size: 4px; /* Bullet width/height */
+  --list-bullet-transform: none; /* Bullet transform property */
+  --list-numbered-style: decimal; /* list-style-type for numbered lists */
+ 
+  /* SECTION: Properties  */
+  /* Properties container */
+  --metadata-background: transparent; /* Background color */
+  --metadata-display-editing: block; /* Display in editing mode */
+  --metadata-display-reading: block; /* Display in reading mode */
+  --metadata-max-width: none; /* Max width */
+  --metadata-padding: var(--size-4-2) 0; /* Padding */
+  --metadata-border-color: var(--background-modifier-border); /* Border color */
+  --metadata-border-radius: 0; /* Corner radius */
+  --metadata-border-width: 0; /* Border width */
+  --metadata-gap: 2px; /* Gap between properties */
+  /* Individual properties */
+  --metadata-divider-color: var(--background-modifier-border); /* Color of divider lines between properties */
+  --metadata-divider-color-hover: transparent; /* Color of dividers when property (hover) */
+  --metadata-divider-color-focus: transparent; /* Color of dividers when property (focused) */
+  --metadata-divider-width: 0; /* Width of divider lines */
+  --metadata-property-padding: 0; /* Property padding */
+  --metadata-property-radius: var(--radius-s); /* Property corner radius */
+  --metadata-property-radius-hover: var(--radius-s); /* Property corner radius (hover) */
+  --metadata-property-radius-focus: var(--radius-s); /* Property corner radius (focus) */
+  --metadata-property-background: transparent; /* Property background color */
+  --metadata-property-background-hover: transparent; /* Property background color (hover) */
+  --metadata-property-background-active: var(--background-modifier-hover); /* Property background color (active) */
+  --metadata-label-background-hover: transparent; /* Property label background color (hover) */
+  --metadata-label-background-active: var(--background-modifier-hover); /* Property label background color (active) */
+  --metadata-label-font-size: var(--font-smaller); /* Property label font size */
+  --metadata-label-font-weight: inherit; /* Property label font weight */
+  --metadata-sidebar-label-font-size: var(--font-ui-small); /* Property label font size (sidebar) */
+  --metadata-label-text-color: var(--text-muted); /* Property label text color */
+  --metadata-label-text-color-hover: var(--text-muted); /* Property label text color (hover) */
+  --metadata-label-width: 144px; /* Property label width */
+  --metadata-input-height: calc(var(--font-preferred-size) * 1.75); /* Property input height */
+  --metadata-input-text-color: var(--text-normal); /* Property input text color */
+  --metadata-input-font-size: var(--font-smaller); /* Property input font size */
+  --metadata-sidebar-input-font-size: var(--font-ui-small); /* Property input font size (sidebar) */
+  --metadata-input-background: transparent; /* Property input background color */
+  --metadata-input-background-hover: transparent; /* Property input background color (hover) */
+  --metadata-input-background-active: var(--background-modifier-hover); /* Property input background color (active) */
+ 
+  /* SECTION: Table  */
+  --table-background: transparent; /* Table background color */
+  --table-border-width: 1px; /* Table border width */
+  --table-border-color: var(--background-modifier-border); /* Table border color */
+  --table-cell-vertical-alignment: top; /* Cell vertical alignment */
+  --table-white-space: break-spaces; /* Table white-space property */
+  --table-header-background: var(--table-background); /* Table header background color */
+  --table-header-background-hover: inherit; /* Table header background color (hover) */
+  --table-header-border-width: var(--table-border-width); /* Table header border width */
+  --table-header-border-color: var(--table-border-color); /* Table header border color */
+  --table-header-font: inherit; /* Table header font family */
+  --table-header-size: var(--table-text-size); /* Table header font size */
+  --table-header-weight: calc(var(--font-weight) + var(--bold-modifier)); /* Table header font weight */
+  --table-header-color: var(--text-normal); /* Table header text color */
+  --table-line-height: var(--line-height-tight); /* Line height for cell text */
+  --table-text-size: var(--font-preferred-size); /* Cell font size */
+  --table-text-color: inherit; /* Cell text color */
+  --table-column-max-width: none; /* Column maximum width */
+  --table-column-alt-background: var(--table-background); /* Alternating column background color */
+  --table-column-first-border-width: var(--table-border-width); /* First column left border width */
+  --table-column-last-border-width: var(--table-border-width); /* Last column right border width */
+  --table-row-background-hover: var(--table-background); /* Row background color (hover) */
+  --table-row-alt-background: var(--table-background); /* Alternating row background color */
+  --table-row-alt-background-hover: var(--table-background); /* Alternating row background color (hover) */
+  --table-row-last-border-width: var(--table-border-width); /* Last row bottom border width */
+  --table-selection: color-mix(in oklch, var(--color-accent) 8%, transparent); /* Selection background color */
+  --table-selection-blend-mode: var(--highlight-mix-blend-mode); /* Selection blend mode */
+  --table-selection-border-color: var(--interactive-accent); /* Selection border color */
+  --table-selection-border-width: 2px; /* Selection border width */
+  --table-selection-border-radius: var(--radius-s); /* Selection border radius */
+  --table-drag-handle-background: transparent; /* Drag handle background color */
+  --table-drag-handle-background-active: var(--table-selection-border-color); /* Drag handle background color (active) */
+  --table-drag-handle-color: var(--text-faint); /* Drag handle icon color */
+  --table-drag-handle-color-active: var(--text-on-accent); /* Drag handle icon color (active) */
+  --table-add-button-background: transparent; /* "Add" button background color */
+  --table-add-button-border-width: var(--table-border-width); /* "Add" button border width */
+  --table-add-button-border-color: var(--background-modifier-border); /* "Add" button border color */
+ 
+  /* SECTION: Tag  */
+  --tag-size: var(--font-smaller); /* Tag font size */
+  --tag-color: var(--text-accent); /* Tag text color */
+  --tag-color-hover: var(--text-accent); /* Tag text color (hover) */
+  --tag-decoration: none; /* Tag text decoration */
+  --tag-decoration-hover: none; /* Tag text decoration (hover) */
+  --tag-background: color-mix(in oklch, var(--interactive-accent) 8%, transparent); /* Tag background color */
+  --tag-background-hover: color-mix(in oklch, var(--interactive-accent) 24%, transparent); /* Tag background color (hover) */
+  --tag-border-color: color-mix(in oklch, var(--interactive-accent) 16%, transparent); /* Tag border color */
+  --tag-border-color-hover: color-mix(in oklch, var(--interactive-accent) 16%, transparent); /* Tag border color (hover) */
+  --tag-border-width: 0px; /* Tag border width */
+  --tag-padding-x: 0.5em; /* Tag left/right padding */
+  --tag-padding-y: 0.25em; /* Tag top/down padding */
+  --tag-radius: var(--radius-s); /* Tag radius */
+  --tag-weight: inherit; /* Tag font weight */
+ 
+  /* ==================== PLUGINS ==================== */
+ 
+  /* SECTION: Canvas  */
+  --canvas-background: var(--background-primary); /* Canvas background color */
+  --canvas-card-label-color: var(--text-faint); /* Canvas card label text color */
+  --canvas-dot-pattern: var(--color-base-30); /* Canvas dot pattern color */
+  --canvas-color-1: var(--color-red); /* Canvas card color 1 */
+  --canvas-color-2: var(--color-orange); /* Canvas card color 2 */
+  --canvas-color-3: var(--color-yellow); /* Canvas card color 3 */
+  --canvas-color-4: var(--color-green); /* Canvas card color 4 */
+  --canvas-color-5: var(--color-cyan); /* Canvas card color 5 */
+  --canvas-color-6: var(--color-purple); /* Canvas card color 6 */
+ 
+  /* SECTION: Graph  */
+  --graph-controls-width: 262px; /* Graph controls width */
+  --graph-text: var(--text-normal); /* Node text color */
+  --graph-line: var(--color-base-35, var(--background-modifier-border-focus)); /* Line color */
+  --graph-node: var(--text-muted); /* Resolved node color */
+  --graph-node-unresolved: var(--text-faint); /* Unresolved node color */
+  --graph-node-focused: var(--text-accent); /* Focused node color */
+  --graph-node-tag: var(--color-green); /* Tag node color */
+  --graph-node-attachment: var(--color-yellow); /* Attachment node color */
+ 
+  /* SECTION: Search  */
+  --search-clear-button-color: var(--text-muted); /* Clear search button color */
+  --search-clear-button-size: 12px; /* Clear search button size */
+  --search-icon-color: var(--text-muted); /* Search magnifying glass icon color */
+  --search-icon-size: 16px; /* Search icon size */
+  --search-result-background: var(--background-primary); /* Search result background color */
+ 
+  /* SECTION: Sync  */
+  --sync-avatar-color-current-user: transparent; /* Avatar color for current user */
+  --sync-avatar-color-1: var(--color-red); /* Avatar color 1 */
+  --sync-avatar-color-2: var(--color-orange); /* Avatar color 2 */
+  --sync-avatar-color-3: var(--color-yellow); /* Avatar color 3 */
+  --sync-avatar-color-4: var(--color-green); /* Avatar color 4 */
+  --sync-avatar-color-5: var(--color-cyan); /* Avatar color 5 */
+  --sync-avatar-color-6: var(--color-blue); /* Avatar color 6 */
+  --sync-avatar-color-7: var(--color-purple); /* Avatar color 7 */
+  --sync-avatar-color-8: var(--color-pink); /* Avatar color 8 */
+ 
+  /* ==================== WINDOW ==================== */
+ 
+  /* SECTION: Divider  */
+  --divider-color: var(--background-modifier-border); /* Divider border color */
+  --divider-color-hover: var(--interactive-accent); /* Divider border color (hover) */
+  --divider-width: 1px; /* Divider border width */
+  --divider-width-hover: 3px; /* Divider border width (hover) */
+  --divider-vertical-height: calc(100% - var(--header-height)); /* Divider vertical height */
+ 
+  /* SECTION: Ribbon  */
+  --ribbon-background: var(--background-secondary); /* Ribbon background color */
+  --ribbon-background-collapsed: var(--background-primary); /* Ribbon background color (collapsed sidebar) */
+  --ribbon-width: 44px; /* Ribbon width */
+  --ribbon-padding: var(--size-4-2) var(--size-4-1) var(--size-4-3); /* Ribbon padding */
+ 
+  /* SECTION: Scrollbar  */
+  --scrollbar-bg: transparent; /* Scrollbar background color */
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--mono-100) 12%, transparent); /* Scrollbar thumb background color */
+  --scrollbar-active-thumb-bg: color-mix(in oklch, var(--mono-100) 24%, transparent); /* Scrollbar thumb background color (active) */
+ 
+  /* SECTION: Sidebar  */
+  --sidebar-markdown-font-size: calc(var(--font-preferred-size) * 0.844); /* Font size for Markdown files in sidebars */
+  --sidebar-tab-text-display: none; /* display property for tab text in sidebars */
+ 
+  /* SECTION: Status bar  */
+  --status-bar-background: var(--background-secondary); /* Status bar background color */
+  --status-bar-border-color: var(--divider-color); /* Status bar border color */
+  --status-bar-border-width: var(--border-width) 0 0 var(--border-width); /* Status bar border width */
+  --status-bar-font-size: var(--font-ui-smaller); /* Status bar font size */
+  --status-bar-text-color: var(--text-muted); /* Status bar text color */
+  --status-bar-position: fixed; /* Status bar position property */
+  --status-bar-radius: var(--radius-m) 0 0 0; /* Status bar radius */
+  /* --status-bar-scroll-padding: ; */ /* Status bar scroll padding */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* SECTION: Vault profile  */
+  --vault-profile-display: flex; /* display property for the vault profile */
+  --vault-profile-actions-display: flex; /* display property for the action buttons in the vault profile */
+  --vault-profile-font-size: var(--font-ui-small); /* Font size */
+  --vault-profile-font-weight: var(--font-medium); /* Font weight */
+  --vault-profile-color: var(--text-normal); /* Text color */
+  --vault-profile-color-hover: var(--vault-profile-color); /* Text color (hover) */
+ 
+  /* SECTION: Window frame  */
+  --titlebar-background: var(--background-secondary); /* Titlebar background color */
+  --titlebar-background-focused: var(--background-secondary); /* Titlebar background color (focused window) */
+  --titlebar-border-width: 0px; /* Titlebar border width */
+  --titlebar-border-color: var(--background-modifier-border); /* Titlebar border color */
+  --titlebar-text-color: var(--text-muted); /* Titlebar text color */
+  --titlebar-text-color-focused: var(--text-normal); /* Titlebar text color (focused window) */
+  --titlebar-text-weight: var(--font-bold); /* Titlebar font weight */
+  --header-height: 40px; /* Default height for frame elements */
+ 
+  /* SECTION: Workspace  */
+  --workspace-background-translucent: color-mix(in oklch, var(--mono-0) 60%, transparent); /* Background for translucent windows */
+
+  /* ==================== MOTION ==================== */
+
+  /* SECTION: Durations (duration.jsonc)  */
+  --anim-duration-none: 0ms;
+  --anim-duration-superfast: 100ms;
+  --anim-duration-fast: 150ms;
+  --anim-duration-moderate: 200ms;
+  --anim-duration-slow: 350ms;
+
+  /* SECTION: Easing (curve.jsonc)  */
+  --anim-motion-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+  --anim-motion-delay: cubic-bezier(0.5, 0, 0.99, 0.99);
+  --anim-motion-jumpy: cubic-bezier(0.5, -0.5, 0.68, 1.5);
+  --anim-motion-swing: cubic-bezier(0.15, 0, 0.1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --anim-duration-superfast: 0ms;
+    --anim-duration-fast: 0ms;
+    --anim-duration-moderate: 0ms;
+    --anim-duration-slow: 0ms;
+  }
+}
+ 
+.theme-light {
+  /* SECTION: Base colors  */
+  --color-base-00: #FFFCF0;
+  --color-base-05: #FFFCF0;
+  --color-base-10: #F2F0E5;
+  --color-base-20: #F2F0E5;
+  --color-base-25: #E6E4D9;
+  --color-base-30: #E6E4D9;
+  --color-base-35: #DAD8CE;
+  --color-base-40: #CECDC3;
+  --color-base-50: #B7B5AC;
+  --color-base-60: #6F6E69;
+  --color-base-70: #6F6E69;
+  --color-base-100: #100F0F;
+ 
+  /* SECTION: Extended colors  */
+  --color-red: #AF3029;
+  --color-orange: #BC5215;
+  --color-yellow: #AD8301;
+  --color-green: #66800B;
+  --color-cyan: #24837B;
+  --color-blue: #205EA6;
+  --color-purple: #5E409D;
+  --color-pink: #A02F6F;
+  --color-red-rgb: 175, 48, 41; /* DEPRECATED since 1.13. */
+  --color-orange-rgb: 188, 82, 21; /* DEPRECATED since 1.13. */
+  --color-yellow-rgb: 173, 131, 1; /* DEPRECATED since 1.13. */
+  --color-green-rgb: 102, 128, 11; /* DEPRECATED since 1.13. */
+  --color-cyan-rgb: 36, 131, 123; /* DEPRECATED since 1.13. */
+  --color-blue-rgb: 32, 94, 166; /* DEPRECATED since 1.13. */
+  --color-purple-rgb: 94, 64, 157; /* DEPRECATED since 1.13. */
+  --color-pink-rgb: 160, 47, 111; /* DEPRECATED since 1.13. */
+ 
+  /* SECTION: Black and white  */
+  --mono-0: #FFFCF0;
+  --mono-100: #100F0F;
+ 
+  /* SECTION: Surface colors  */
+  --background-primary: var(--color-base-00); /* Primary background */
+  --background-primary-alt: var(--color-base-10); /* Background for surfaces on top of primary background */
+  --background-secondary: var(--color-base-20); /* Secondary background */
+  --background-secondary-alt: var(--color-base-05); /* Background for surfaces on top of secondary background */
+  --background-modifier-hover: color-mix(in oklch, var(--mono-100) 8%, transparent); /* Hovered elements */
+  --background-modifier-active-hover: color-mix(in oklch, var(--interactive-accent) 12%, transparent); /* Active hovered elements */
+  --background-modifier-border: var(--color-base-30); /* Border color */
+  --background-modifier-border-hover: var(--color-base-35); /* Border color (hover) */
+  --background-modifier-border-focus: var(--color-base-40); /* Border color (focus) */
+  --background-modifier-error-rgb: var(--color-red-rgb); /* DEPRECATED since 1.13. Error background, RGB value */
+  --background-modifier-error: var(--color-red); /* Error background */
+  --background-modifier-error-hover: var(--color-red); /* Error background (hover) */
+  --background-modifier-success-rgb: var(--color-green-rgb); /* DEPRECATED since 1.13. Success background, RGB value */
+  --background-modifier-success: var(--color-green); /* Success background */
+  --background-modifier-message: color-mix(in oklch, #100F0F 87%, transparent); /* Messages background */
+  --background-modifier-form-field: var(--color-base-00); /* Form field background */
+ 
+  /* SECTION: Interactive colors  */
+  --interactive-normal: var(--color-base-00); /* Background for standard interactive elements */
+  --interactive-hover: var(--color-base-10); /* Background for standard interactive elements (hover) */
+  --interactive-accent: var(--color-accent); /* Background for accented interactive elements */
+  --interactive-accent-hsl: var(--color-accent-hsl); /* DEPRECATED since 1.13. Background for accented interactive elements in HSL */
+  --interactive-accent-hover: var(--color-accent-1); /* Background for accented interactive elements (hover) */
+ 
+  /* SECTION: Text foreground colors  */
+  --text-normal: var(--color-base-100); /* Normal text */
+  --text-muted: var(--color-base-70); /* Muted text */
+  --text-faint: var(--color-base-50); /* Faint text */
+  --text-on-accent: #FFFCF0; /* Text on accent background when accent is dark */
+  --text-on-accent-inverted: #100F0F; /* Text on accent background when accent is light */
+  --text-success: var(--color-green); /* Success text */
+  --text-warning: var(--color-orange); /* Warning text */
+  --text-error: var(--color-red); /* Error text */
+  --text-accent: var(--color-accent); /* Accent text */
+  --text-accent-hover: var(--color-accent-1); /* Accent text (hover) */
+ 
+  /* SECTION: Text background colors  */
+  --text-selection: color-mix(in oklch, var(--interactive-accent) 24%, transparent); /* Selected text background */
+  /* --text-highlight-bg: ; */ /* Highlighted text background */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* SECTION: Caret color  */
+  --caret-color: var(--text-normal); /* Caret color */
+ 
+  /* SECTION: Other deprecated variables  */
+  --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l); /* DEPRECATED since 1.13. */
+  --mono-rgb-0: 255, 252, 240; /* DEPRECATED since 1.13. */
+  --mono-rgb-100: 16, 15, 15; /* DEPRECATED since 1.13. */
+  /* --text-highlight-bg-rgb: ; */ /* DEPRECATED since 1.13. */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* ==================== MODE-SPECIFIC COMPONENT VARIABLES ==================== */
+ 
+  /* SECTION: Accent color (the user can override this in Settings > Appearance)  */
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); /* The accent color */
+  --color-accent-1: hsl(calc(var(--accent-h) - 1), calc(var(--accent-s) * 1.01), calc(var(--accent-l) * 1.075)); /* A shifted accent shade, used for hover and active states */
+  --color-accent-2: hsl(calc(var(--accent-h) - 3), calc(var(--accent-s) * 1.02), calc(var(--accent-l) * 1.15)); /* A further-shifted accent shade, used for hover and active states */
+
+  /* SECTION: Accent Colour (ax1)  */
+  --accent-h: 326;
+  --accent-s: 55%;
+  --accent-l: 41%;
+
+  /* SECTION: Link colour (tx_link)  */
+  --color-link: #24837B;
+  --color-link-hover: color-mix(in oklch, var(--color-link) 87%, var(--mono-100));
+
+  /* SECTION: Icon colours (icon.jsonc)  */
+  --icon-color: #100F0F;
+  --icon-color-hover: #205EA6;
+  --icon-color-active: #A02F6F;
+  --icon-color-focused: #24837B;
+
+  /* SECTION: Surfaces that need a literal colour  */
+  --drag-ghost-background: rgba(242, 240, 229, 0.95); /* Drag ghost background color */
+  --drag-ghost-text-color: #B7B5AC; /* Drag ghost text color */
+  --toggle-thumb-color: rgb(255, 252, 240); /* Toggle thumb background color */
+
+  /* SECTION: Shadows (shadow.jsonc)  */
+  --shadow-interactive: 0px 1.75px 2px 0px rgba(16, 15, 15, 0.08);
+  --shadow-hover: 0px 2.25px 4px -0.8px rgba(16, 15, 15, 0.08);
+  --shadow-dropdown: 0px 4px 6px -1px rgba(16, 15, 15, 0.08);
+  --shadow-float: 0px 7px 10px -1.3px rgba(16, 15, 15, 0.08);
+  --shadow-modal: 0px 12.75px 14px -1.8px rgba(16, 15, 15, 0.12);
+  --shadow-s: var(--shadow-dropdown);
+  --shadow-l: var(--shadow-modal);
+  --input-shadow: var(--shadow-interactive);
+  --input-shadow-hover: var(--shadow-hover);
+  --tab-stacked-shadow: var(--shadow-float); /* Stacked tab shadow */
+}
+ 
+.theme-dark {
+  /* SECTION: Base colors  */
+  --color-base-00: #100F0F;
+  --color-base-05: #100F0F;
+  --color-base-10: #1C1B1A;
+  --color-base-20: #1C1B1A;
+  --color-base-25: #282726;
+  --color-base-30: #282726;
+  --color-base-35: #343331;
+  --color-base-40: #403E3C;
+  --color-base-50: #575653;
+  --color-base-60: #878580;
+  --color-base-70: #878580;
+  --color-base-100: #CECDC3;
+ 
+  /* SECTION: Extended colors  */
+  --color-red: #D14D41;
+  --color-orange: #DA702C;
+  --color-yellow: #D0A215;
+  --color-green: #879A39;
+  --color-cyan: #3AA99F;
+  --color-blue: #4385BE;
+  --color-purple: #8B7EC8;
+  --color-pink: #CE5D97;
+  --color-red-rgb: 209, 77, 65; /* DEPRECATED since 1.13. */
+  --color-orange-rgb: 218, 112, 44; /* DEPRECATED since 1.13. */
+  --color-yellow-rgb: 208, 162, 21; /* DEPRECATED since 1.13. */
+  --color-green-rgb: 135, 154, 57; /* DEPRECATED since 1.13. */
+  --color-cyan-rgb: 58, 169, 159; /* DEPRECATED since 1.13. */
+  --color-blue-rgb: 67, 133, 190; /* DEPRECATED since 1.13. */
+  --color-purple-rgb: 139, 126, 200; /* DEPRECATED since 1.13. */
+  --color-pink-rgb: 206, 93, 151; /* DEPRECATED since 1.13. */
+ 
+  /* SECTION: Black and white  */
+  --mono-0: #100F0F;
+  --mono-100: #FFFCF0;
+ 
+  /* SECTION: Surface colors  */
+  --background-primary: var(--color-base-00); /* Primary background */
+  --background-primary-alt: var(--color-base-10); /* Background for surfaces on top of primary background */
+  --background-secondary: var(--color-base-20); /* Secondary background */
+  --background-secondary-alt: var(--color-base-30); /* Background for surfaces on top of secondary background */
+  --background-modifier-hover: color-mix(in oklch, var(--mono-100) 8%, transparent); /* Hovered elements */
+  --background-modifier-active-hover: color-mix(in oklch, var(--interactive-accent) 12%, transparent); /* Active hovered elements */
+  --background-modifier-border: var(--color-base-30); /* Border color */
+  --background-modifier-border-hover: var(--color-base-35); /* Border color (hover) */
+  --background-modifier-border-focus: var(--color-base-40); /* Border color (focus) */
+  --background-modifier-error-rgb: var(--color-red-rgb); /* DEPRECATED since 1.13. Error background, RGB value */
+  --background-modifier-error: var(--color-red); /* Error background */
+  --background-modifier-error-hover: var(--color-red); /* Error background (hover) */
+  --background-modifier-success-rgb: var(--color-green-rgb); /* DEPRECATED since 1.13. Success background, RGB value */
+  --background-modifier-success: var(--color-green); /* Success background */
+  --background-modifier-message: color-mix(in oklch, #100F0F 87%, transparent); /* Messages background */
+  --background-modifier-form-field: var(--color-base-25); /* Form field background */
+ 
+  /* SECTION: Interactive colors  */
+  --interactive-normal: var(--color-base-30); /* Background for standard interactive elements */
+  --interactive-hover: var(--color-base-35); /* Background for standard interactive elements (hover) */
+  --interactive-accent: var(--color-accent); /* Background for accented interactive elements */
+  --interactive-accent-hsl: var(--color-accent-hsl); /* DEPRECATED since 1.13. Background for accented interactive elements in HSL */
+  --interactive-accent-hover: var(--color-accent-1); /* Background for accented interactive elements (hover) */
+ 
+  /* SECTION: Text foreground colors  */
+  --text-normal: var(--color-base-100); /* Normal text */
+  --text-muted: var(--color-base-70); /* Muted text */
+  --text-faint: var(--color-base-50); /* Faint text */
+  --text-on-accent: #100F0F; /* Text on accent background when accent is dark */
+  --text-on-accent-inverted: #FFFCF0; /* Text on accent background when accent is light */
+  --text-success: var(--color-green); /* Success text */
+  --text-warning: var(--color-orange); /* Warning text */
+  --text-error: var(--color-red); /* Error text */
+  --text-accent: var(--color-accent); /* Accent text */
+  --text-accent-hover: var(--color-accent-1); /* Accent text (hover) */
+ 
+  /* SECTION: Text background colors  */
+  --text-selection: color-mix(in oklch, var(--interactive-accent) 32%, transparent); /* Selected text background */
+  /* --text-highlight-bg: ; */ /* Highlighted text background */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* SECTION: Caret color  */
+  --caret-color: var(--text-normal); /* Caret color */
+ 
+  /* SECTION: Other deprecated variables  */
+  --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l); /* DEPRECATED since 1.13. */
+  --mono-rgb-0: 16, 15, 15; /* DEPRECATED since 1.13. */
+  --mono-rgb-100: 255, 252, 240; /* DEPRECATED since 1.13. */
+  /* --text-highlight-bg-rgb: ; */ /* DEPRECATED since 1.13. */ /* no global default in Obsidian 1.16.2 */
+ 
+  /* ==================== MODE-SPECIFIC COMPONENT VARIABLES ==================== */
+ 
+  /* SECTION: Accent color (the user can override this in Settings > Appearance)  */
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); /* The accent color */
+  --color-accent-1: hsl(calc(var(--accent-h) - 3), calc(var(--accent-s) * 1.02), calc(var(--accent-l) * 1.15)); /* A shifted accent shade, used for hover and active states */
+  --color-accent-2: hsl(calc(var(--accent-h) - 5), calc(var(--accent-s) * 1.05), calc(var(--accent-l) * 1.29)); /* A further-shifted accent shade, used for hover and active states */
+
+  /* SECTION: Accent Colour (ax1)  */
+  --accent-h: 329;
+  --accent-s: 54%;
+  --accent-l: 59%;
+
+  /* SECTION: Link colour (tx_link)  */
+  --color-link: #3AA99F;
+  --color-link-hover: color-mix(in oklch, var(--color-link) 87%, var(--mono-100));
+
+  /* SECTION: Icon colours (icon.jsonc)  */
+  --icon-color: #CECDC3;
+  --icon-color-hover: #4385BE;
+  --icon-color-active: #CE5D97;
+  --icon-color-focused: #3AA99F;
+
+  /* SECTION: Surfaces that need a literal colour  */
+  --drag-ghost-background: rgba(28, 27, 26, 0.95); /* Drag ghost background color */
+  --drag-ghost-text-color: #575653; /* Drag ghost text color */
+  --toggle-thumb-color: rgb(16, 15, 15); /* Toggle thumb background color */
+
+  /* SECTION: Shadows (shadow.jsonc)  */
+  --shadow-interactive: 0px 1.75px 2px 0px rgba(16, 15, 15, 0.08), inset 0 0 0 100vmax rgba(255, 252, 240, 0.04);
+  --shadow-hover: 0px 2.25px 4px -0.8px rgba(16, 15, 15, 0.08), inset 0 0 0 100vmax rgba(255, 252, 240, 0.06);
+  --shadow-dropdown: 0px 4px 6px -1px rgba(16, 15, 15, 0.08), inset 0 0 0 100vmax rgba(255, 252, 240, 0.08);
+  --shadow-float: 0px 7px 10px -1.3px rgba(16, 15, 15, 0.08), inset 0 0 0 100vmax rgba(255, 252, 240, 0.1);
+  --shadow-modal: 0px 12.75px 14px -1.8px rgba(16, 15, 15, 0.12), inset 0 0 0 100vmax rgba(255, 252, 240, 0.12);
+  --shadow-s: var(--shadow-dropdown);
+  --shadow-l: var(--shadow-modal);
+  --input-shadow: var(--shadow-interactive);
+  --input-shadow-hover: var(--shadow-hover);
+  --tab-stacked-shadow: var(--shadow-float); /* Stacked tab shadow */
+}
+ 
+/* Obsidian's own platform overrides, repeated so the blocks above don't cancel them.
+ * These win over .theme-light and .theme-dark on that platform. */
+.mod-macos {
+  --interactive-normal: var(--background-modifier-border);
+  --interactive-hover: var(--background-modifier-border);
+}
+ 
+.is-mobile {
+  --caret-color: var(--text-accent);
+  --interactive-normal: var(--background-secondary);
+  --interactive-hover: var(--background-modifier-border);
+  --background-modifier-form-field: var(--interactive-normal);
+}
+
+/* ==================== INTEGRATED SNIPPETS (.chezmoitemplates/obsidian) ==================== */
+
+/*------- Extended Typography Styles (reduced) --------
+SPDX-License-Identifier: MIT
+
+Original work Copyright (C) 2025 Avyrra
+Revisions and extensions to the original snippet.
+Values come from the chezmoi design data; only the switches remain.
+*/
+
+/* @settings
+name: Extended Typography Styles
+id: extended-typography-styles
+settings:
+-
+    id: ets-h-headings
+    title: Headings
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-heading-leading-taper-toggle
+    title: Tighten leading on larger headings
+    type: class-toggle
+    default: true
+-
+    id: ets-heading-spacing-toggle
+    title: Apply heading spacing
+    type: class-toggle
+    default: true
+-
+    id: ets-balance-headings-toggle
+    title: Balance headings and titles
+    type: class-toggle
+    default: true
+-
+    id: ets-h-type
+    title: Type features
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-table-tabular-toggle
+    title: Tabular lining figures in tables
+    type: class-toggle
+    default: true
+-
+    id: ets-callout-title-toggle
+    title: Callout titles use the bold weight
+    type: class-toggle
+    default: true
+-
+    id: ets-slashed-zero-toggle
+    title: Slashed zero
+    type: class-toggle
+-
+    id: ets-disable-ligatures-toggle
+    title: Disable ligatures and contextual alternates
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-body-small-caps-toggle
+    title: Small caps in body text
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-inline-title-small-caps-toggle
+    title: Small caps in the inline title
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-header-small-caps-toggle
+    title: Small caps in headings
+    type: class-toggle
+    addCommand: true
+-
+    id: ets-h-colours
+    title: Colours
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-bold-color-decorations-toggle
+    title: Bold colour
+    type: class-toggle
+-
+    id: ets-italics-color-decorations-toggle
+    title: Italics colour
+    type: class-toggle
+-
+    id: ets-highlight-color-decorations-toggle
+    title: Highlight colour
+    type: class-toggle
+-
+    id: ets-strikethrough-color-decorations-toggle
+    title: Strikethrough colour
+    type: class-toggle
+-
+    id: ets-h-other
+    title: Links, highlights and wrapping
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: ets-link-underline-select
+    title: Link underline
+    type: class-select
+    allowEmpty: false
+    default: ets-links-default
+    options:
+        -
+            label: Theme default
+            value: ets-links-default
+        -
+            label: On hover only (weaker accessibility)
+            value: ets-links-hover
+        -
+            label: Never (weaker accessibility)
+            value: ets-links-none
+-
+    id: ets-link-polish-toggle
+    title: Refine link underlines
+    type: class-toggle
+    default: true
+-
+    id: ets-highlight-shape-toggle
+    title: Pad highlights
+    type: class-toggle
+-
+    id: ets-pretty-paragraphs-toggle
+    title: Avoid orphans in paragraphs
+    type: class-toggle
+-
+    id: ets-wrap-editor-toggle
+    title: Apply wrapping in the editor too
+    type: class-toggle
+-
+    id: ets-text-rendering-toggle
+    title: Optimise text rendering
+    type: class-toggle
+*/
+
+.theme-light {
+    --ets-bold-color: #205EA6;
+    --ets-italics-color: #24837B;
+    --ets-highlight-color: rgba(160, 47, 111, 0.24);
+    --ets-strikethrough-color: #6F6E69;
+}
+.theme-dark {
+    --ets-bold-color: #4385BE;
+    --ets-italics-color: #3AA99F;
+    --ets-highlight-color: rgba(206, 93, 151, 0.24);
+    --ets-strikethrough-color: #878580;
+}
+
+/* == Text == */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+    font-variant-numeric: var(--ets-zero, normal);
+    font-variant-ligatures: var(--ets-lig, normal);
+}
+.markdown-rendered :is(code, pre, kbd, samp, tt),
+.markdown-source-view.mod-cm6 :is(.cm-inline-code, .HyperMD-codeblock, .cm-hmd-codeblock) {
+    letter-spacing: normal;
+    font-variant-numeric: normal;
+    font-variant-caps: normal;
+}
+body.ets-slashed-zero-toggle { --ets-zero: slashed-zero; }
+body.ets-disable-ligatures-toggle { --ets-lig: none; }
+body.ets-table-tabular-toggle .markdown-rendered table,
+body.ets-table-tabular-toggle .markdown-source-view.mod-cm6 .cm-table-widget table {
+    font-variant-numeric: lining-nums tabular-nums var(--ets-zero, );
+}
+body.ets-callout-title-toggle .markdown-rendered .callout-title-inner {
+    font-weight: var(--bold-weight);
+}
+
+/* == Headings (sizes, fonts and weights come from the theme variables) == */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-header {
+    letter-spacing: -0.01em;
+}
+.inline-title { letter-spacing: -0.02em; }
+
+/* Bold inside a heading stays heavier than the heading */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) :is(strong, b),
+.markdown-source-view.mod-cm6 .HyperMD-header :is(.cm-strong, .cm-formatting-strong) {
+    font-weight: var(--font-extrabold);
+}
+
+body.ets-heading-leading-taper-toggle {
+    --h1-line-height: max(1.05, calc(1.2 - 0.12 * (2.4413 - 1)));
+    --h2-line-height: max(1.05, calc(1.2 - 0.12 * (1.9531 - 1)));
+    --h3-line-height: max(1.05, calc(1.35 - 0.12 * (1.5625 - 1)));
+    --h4-line-height: max(1.05, calc(1.35 - 0.12 * (1.2500 - 1)));
+}
+
+body.ets-heading-spacing-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: 1.4em 0.4em;
+}
+body.ets-heading-spacing-toggle .markdown-preview-section > div:first-child > :is(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 0;
+}
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-1 { --ets-h-size: var(--h1-size); }
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-2 { --ets-h-size: var(--h2-size); }
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-3 { --ets-h-size: var(--h3-size); }
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-4 { --ets-h-size: var(--h4-size); }
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-5 { --ets-h-size: var(--h5-size); }
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .HyperMD-header-6 { --ets-h-size: var(--h6-size); }
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    /* multiples of the heading's size, measured on the line */
+    padding-block-start: calc(1.4 * var(--ets-h-size, 1em));
+    padding-block-end: calc(0.4 * var(--ets-h-size, 1em));
+}
+body.ets-heading-spacing-toggle .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header:first-child {
+    padding-block-start: 0;
+}
+
+/* == Small caps (only with true small-cap glyphs) == */
+body.ets-body-small-caps-toggle .markdown-rendered :is(p, li, td, th, dt, dd, figcaption, .callout-title-inner),
+body.ets-body-small-caps-toggle .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header),
+body.ets-inline-title-small-caps-toggle .inline-title,
+body.ets-header-small-caps-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+body.ets-header-small-caps-toggle .markdown-source-view.mod-cm6 .cm-header {
+    font-variant-caps: small-caps;
+    font-synthesis-small-caps: none;
+    letter-spacing: 0.06em;
+}
+
+/* == Colours == */
+body.ets-bold-color-decorations-toggle { --bold-color: var(--ets-bold-color); }
+body.ets-italics-color-decorations-toggle { --italic-color: var(--ets-italics-color); }
+body.ets-highlight-color-decorations-toggle { --text-highlight-bg: var(--ets-highlight-color); }
+body.ets-strikethrough-color-decorations-toggle :is(s, del, .cm-strikethrough) {
+    color: var(--ets-strikethrough-color);
+    text-decoration: line-through var(--ets-strikethrough-color);
+}
+
+/* == Links == */
+body.ets-links-hover {
+    --link-decoration: none;
+    --link-external-decoration: none;
+    --link-decoration-hover: underline;
+    --link-external-decoration-hover: underline;
+}
+body.ets-links-none {
+    --link-decoration: none;
+    --link-external-decoration: none;
+    --link-decoration-hover: none;
+    --link-external-decoration-hover: none;
+}
+body.ets-link-polish-toggle :is(.markdown-rendered a, .cm-s-obsidian a, .cm-link, .cm-url, .cm-hmd-internal-link, .cm-underline) {
+    text-underline-offset: 0.15em;
+    text-decoration-skip-ink: auto;
+}
+
+/* == Highlight shape == */
+body.ets-highlight-shape-toggle :is(span.cm-highlight:not(.cm-formatting), mark) {
+    padding: 2px;
+    border-radius: 0px;
+    box-decoration-break: clone;
+}
+
+/* == Wrapping == */
+body.ets-balance-headings-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+body.ets-balance-headings-toggle .inline-title,
+body.ets-balance-headings-toggle.ets-wrap-editor-toggle .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    text-wrap: balance;
+}
+body.ets-pretty-paragraphs-toggle .markdown-rendered :is(p, li),
+body.ets-pretty-paragraphs-toggle.ets-wrap-editor-toggle .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock) {
+    text-wrap: pretty;
+}
+
+/* == Rendering == */
+body.ets-text-rendering-toggle :is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-content, .inline-title) {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* @metadata
+description: Custom callouts with Lucide icons
+author: Emmanuel Menon
+version: 1.6.0
+license: MIT
+*/
+
+body:not(.chz-no-callouts) {
+    .callout[data-callout="metadata" i] {
+        --callout-color: var(--text-muted);
+        --callout-icon: lucide-tags;
+    }
+
+    .callout[data-callout="index" i] {
+        --callout-color: var(--color-orange);
+        --callout-icon: lucide-folder-tree;
+    }
+
+    .callout[data-callout="files" i] {
+        --callout-color: var(--color-yellow);
+        --callout-icon: lucide-files;
+    }
+
+    .callout[data-callout="tasks" i] {
+        --callout-color: var(--color-green);
+        --callout-icon: lucide-list-todo;
+    }
+
+    .callout[data-callout="links" i] {
+        --callout-color: var(--color-blue);
+        --callout-icon: lucide-link;
+    }
+
+    :is(
+        .callout[data-callout="metadata" i],
+        .callout[data-callout="files" i],
+        .callout[data-callout="index" i],
+        .callout[data-callout="tasks" i],
+        .callout[data-callout="links" i]
+    ) {
+        border-color: var(--callout-color);
+    }
+
+    :is(
+        .callout[data-callout="metadata" i],
+        .callout[data-callout="files" i],
+        .callout[data-callout="index" i],
+        .callout[data-callout="tasks" i],
+        .callout[data-callout="links" i]
+    ) > .callout-title {
+        color: var(--callout-color);
+    }
+
+    :is(
+        .callout[data-callout="metadata" i],
+        .callout[data-callout="files" i],
+        .callout[data-callout="index" i],
+        .callout[data-callout="tasks" i],
+        .callout[data-callout="links" i]
+    ) > .callout-title .callout-icon {
+        color: var(--callout-color);
+    }
+
+    /* Summary uses accent colour */
+    .callout[data-callout="summary" i] {
+        --callout-icon: lucide-scroll-text;
+    }
+
+    .callout[data-callout="summary" i] {
+        border-color: var(--color-accent);
+    }
+
+    .callout[data-callout="summary" i] > .callout-title,
+    .callout[data-callout="summary" i] > .callout-title .callout-icon {
+        color: var(--color-accent);
+    }
+}
+
+:root {
+    --hh-size: 0.7; /* icon size relative to the heading text */
+    --hh-gap: 0.45; /* icon-to-text gap, in icon ems */
+    --hh-nudge: 0em; /* optical vertical adjustment (+ = down) */
+    --hh-hover-opacity: 1;
+    --hh-hit-debug: transparent; /* set to rgb(255 0 0 / .3) to see the fold hit-target */
+}
+
+body:not(.is-mobile):not(.chz-no-heading-icons) {
+    /* == PER-LEVEL DATA == */
+    /* H1 */
+    & :is(.is-live-preview .HyperMD-header-1, .markdown-rendered h1) {
+    --hh-o: 0.72;
+    --hh-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h8'/%3E%3Cpath d='M4 18V6'/%3E%3Cpath d='M12 18V6'/%3E%3Cpath d='m17 12 3-2v8'/%3E%3C/svg%3E");
+    }
+
+    /* H2 */
+    & :is(.is-live-preview .HyperMD-header-2, .markdown-rendered h2) {
+    --hh-o: 0.6;
+    --hh-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h8'/%3E%3Cpath d='M4 18V6'/%3E%3Cpath d='M12 18V6'/%3E%3Cpath d='M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1'/%3E%3C/svg%3E");
+    }
+    
+    /* H3 */
+    & :is(.is-live-preview .HyperMD-header-3, .markdown-rendered h3) {
+    --hh-o: 0.48;
+    --hh-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h8'/%3E%3Cpath d='M4 18V6'/%3E%3Cpath d='M12 18V6'/%3E%3Cpath d='M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2'/%3E%3Cpath d='M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2'/%3E%3C/svg%3E");
+    }
+    
+    /* H4 */
+    & :is(.is-live-preview .HyperMD-header-4, .markdown-rendered h4) {
+    --hh-o: 0.38;
+    --hh-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18V6'/%3E%3Cpath d='M17 10v3a1 1 0 0 0 1 1h3'/%3E%3Cpath d='M21 10v8'/%3E%3Cpath d='M4 12h8'/%3E%3Cpath d='M4 18V6'/%3E%3C/svg%3E");
+    }
+    
+    /* H5 */
+    & :is(.is-live-preview .HyperMD-header-5, .markdown-rendered h5) {
+    --hh-o: 0.32;
+    --hh-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h8'/%3E%3Cpath d='M4 18V6'/%3E%3Cpath d='M12 18V6'/%3E%3Cpath d='M17 13v-3h4'/%3E%3Cpath d='M17 17.7c.4.2.8.3 1.3.3 1.5 0 2.7-1.1 2.7-2.5S19.8 13 18.3 13H17'/%3E%3C/svg%3E");
+    }
+    
+    /* H6 */
+    & :is(.is-live-preview .HyperMD-header-6, .markdown-rendered h6) {
+    --hh-o: 0.24;
+    --hh-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='19' cy='16' r='2'/%3E%3Cpath d='M20 10c-2 2-3 3.5-3 6'/%3E%3Cpath d='M4 12h8'/%3E%3Cpath d='M4 18V6'/%3E%3Cpath d='M12 18V6'/%3E%3C/svg%3E");
+    }
+
+
+    /* == SHARED BEHAVIOUR ==  */
+    & :is(
+        .is-live-preview .HyperMD-header,
+        .markdown-rendered :is(h1, h2, h3, h4, h5, h6)
+    ) {
+    
+        position: relative;
+    
+        /* MARKER
+        hangs via negative margin
+        follows first text line (immune to theme padding/margins)
+        takes up zero width.
+        drawn as a masked box: background-color supplies the colour. */
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            margin-left: calc(-1 * (1 + var(--hh-gap)) * 1em);
+            margin-right: calc(var(--hh-gap) * 1em);
+            font-size: calc(var(--hh-size) * 1em); /* relative to the heading */
+            line-height: 0; /* never affects the heading's line box */
+            vertical-align: middle;
+            translate: 0 var(--hh-nudge);
+            background-color: var(--text-muted);
+            -webkit-mask: var(--hh-icon) center / contain no-repeat;
+                  mask: var(--hh-icon) center / contain no-repeat;
+            opacity: var(--hh-o);
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        &:hover::before {
+            opacity: var(--hh-hover-opacity);
+        }
+        
+        /* Folded: icon replaces the arrow's rotation */
+        &:has(.is-collapsed)::before {
+            opacity: 1;
+            background-color: var(--text-accent);
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            &::before {
+                transition: opacity var(--anim-duration-superfast) var(--anim-motion-smooth), background-color var(--anim-duration-superfast) var(--anim-motion-smooth);
+            }
+        }
+        
+        /* FOLD HIT TARGET
+        Native indicator, invisible, laid over the icon
+        Left/top are auto, starts at the text's static position
+        negative margin moves it onto the icon. */
+        & :is(.cm-fold-indicator, .heading-collapse-indicator) {
+            position: absolute;
+            inset: auto;
+            translate: none;
+            transform: none;
+            box-sizing: border-box;
+            width: calc(var(--hh-size) * (1 + var(--hh-gap)) * 1em);
+            height: 1lh; /* = the heading's own line height */
+            margin: 0 0 0 calc(-1 * var(--hh-size) * (1 + var(--hh-gap)) * 1em);
+            padding: 0;
+            font-size: inherit;
+            line-height: inherit;
+            opacity: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            background: var(--hh-hit-debug);
+            
+            & .collapse-indicator {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}
+
+/* @metadata
+Description: Capsule styling for Dataview inline fields and Tasks emoji-format components, with Lucide icons.
+author: Emmanuel Menon
+version: 1.1.0
+license: MIT
+*/
+
+/* ==========================================================================
+   Contents
+   1. Tokens          palette aliases and capsule metrics (the tuning knobs)
+   2. Icons           Lucide SVG masks, one custom property each
+   3. Capsule base    one shell shared by Dataview fields, Tasks spans, buttons
+   4. Per-kind layout Dataview fields / Tasks spans / Tasks buttons
+   5. Field map       tone + icon + key/unit/prefix per field name
+   6. Capsule groups  opt-in segmented capsules (cssclasses: capsule-groups)
+   7. Tags            tags sharing a line with a field
+   Tiers: meta = ghost (time, tags) | value = tinted by category | subject = solid accent (exercise)
+
+   Requires Chromium 120+ (Obsidian 1.5+): CSS nesting, :has(), color-mix(),
+   unprefixed mask. text-box trimming is progressive enhancement (@supports).
+   ========================================================================== */
+
+/* == 1. TOKENS == */
+
+body {
+    /* = Roles: aliases for Obsidian variables = */
+    --role-on-surface: var(--text-normal);
+    --role-on-surface-variant: var(--text-muted);
+    --role-primary: var(--interactive-accent);
+    --role-on-primary: var(--text-on-accent);
+
+    /* = Hues = */
+    --tone-red: var(--color-red);
+    --tone-orange: var(--color-orange);
+    --tone-yellow: var(--color-yellow);
+    --tone-green: var(--color-green);
+    --tone-cyan: var(--color-cyan);
+    --tone-blue: var(--color-blue);
+    --tone-purple: var(--color-purple);
+    --tone-pink: var(--color-pink);
+
+    /* = Metrics =
+       Optional colour overrides, deliberately left undefined. Set them here
+       only to force a colour on every capsule:
+         --capsule-fill  --capsule-border  --capsule-foreground  --capsule-icon-color */
+    --capsule-font-size: 11px;
+    --capsule-font-weight: 400;
+    --capsule-height: 20px;
+    --capsule-radius: 0px; /* follows border.radius */
+    --capsule-padding: 8px;
+    --capsule-gap: 4px; /* icon / key / value spacing */
+    --capsule-border-width: 1px; /* 0px removes the outline */
+    --capsule-opacity: 0.87; /* background only */
+    --capsule-lift: 1px; /* nudge up; 0 = pure shared baseline */
+    --capsule-icon-size: 12px; /* not --icon-size: Obsidian owns that name */
+    --capsule-hover-mix: 12%; /* 0% disables the hover tint */
+    --capsule-group-pull: -3px; /* seam width for capsule groups */
+
+    --capsule-neutral-fill-mix: 8%;
+    --capsule-neutral-border-mix: 24%;
+
+    --tone-fill-mix: 16%;
+    --tone-fg-mix: 60%;
+    --tone-border-mix: 38%;
+}
+
+/* == 2. ICONS (Lucide, as SVG masks) ==
+   Stroke colour is irrelevant: only the alpha channel is used as a mask. */
+
+body {
+    --i-ban: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m4.9 4.9 14.2 14.2'/></svg>");
+    --i-barbell: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z'/><path d='m2.5 21.5 1.4-1.4'/><path d='m20.1 3.9 1.4-1.4'/><path d='M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z'/><path d='m9.6 14.4 4.8-4.8'/></svg>");
+    --i-calendar: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/></svg>");
+    --i-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>");
+    --i-chevron-down: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    --i-chevron-up: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m18 15-6-6-6 6'/></svg>");
+    --i-chevrons-down: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m7 6 5 5 5-5'/><path d='m7 13 5 5 5-5'/></svg>");
+    --i-chevrons-up: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m17 11-5-5-5 5'/><path d='m17 18-5-5-5 5'/></svg>");
+    --i-cigarette: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h14'/><path d='M18 8c0-2.5-2-2.5-2-5'/><path d='M21 16a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/><path d='M22 8c0-2.5-2-2.5-2-5'/><path d='M7 12v4'/></svg>");
+    --i-circle-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m9 12 2 2 4-4'/></svg>");
+    --i-circle-x: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m15 9-6 6'/><path d='m9 9 6 6'/></svg>");
+    --i-clock: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>");
+    --i-drop: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/></svg>");
+    --i-equal: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='5' x2='19' y1='9' y2='9'/><line x1='5' x2='19' y1='15' y2='15'/></svg>");
+    --i-fast-forward: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='13 19 22 12 13 5 13 19'/><polygon points='2 19 11 12 2 5 2 19'/></svg>");
+    --i-fire: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg>");
+    --i-flag: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/><line x1='4' x2='4' y1='22' y2='15'/></svg>");
+    --i-fork-knife: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2'/><path d='M7 2v20'/><path d='M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7'/></svg>");
+    --i-gauge: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m12 14 4-4'/><path d='M3.34 19a10 10 0 1 1 17.32 0'/></svg>");
+    --i-hash: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='4' x2='20' y1='9' y2='9'/><line x1='4' x2='20' y1='15' y2='15'/><line x1='10' x2='8' y1='3' y2='21'/><line x1='16' x2='14' y1='3' y2='21'/></svg>");
+    --i-hourglass: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22h14'/><path d='M5 2h14'/><path d='M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22'/><path d='M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'/></svg>");
+    --i-leaf: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/><path d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/></svg>");
+    --i-lightning: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'/></svg>");
+    --i-map-pin: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/><circle cx='12' cy='10' r='3'/></svg>");
+    --i-martini: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 22h8'/><path d='M12 11v11'/><path d='m19 3-7 8-7-8Z'/></svg>");
+    --i-mountains: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m8 3 4 8 5-5 5 15H2L8 3z'/></svg>");
+    --i-pill: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z'/><path d='m8.5 8.5 7 7'/></svg>");
+    --i-plane-takeoff: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 22h20'/><path d='M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z'/></svg>");
+    --i-plus: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='M12 5v14'/></svg>");
+    --i-repeat: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m17 2 4 4-4 4'/><path d='M3 11v-1a4 4 0 0 1 4-4h14'/><path d='m7 22-4-4 4-4'/><path d='M21 13v1a4 4 0 0 1-4 4H3'/></svg>");
+    --i-scales: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18'/><path d='m19 8 3 8a5 5 0 0 1-6 0zV7'/><path d='M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1'/><path d='m5 8 3 8a5 5 0 0 1-6 0zV7'/><path d='M7 21h10'/></svg>");
+    --i-square-pen: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/><path d='M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z'/></svg>");
+    --i-stack: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/><path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/><path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/></svg>");
+    --i-star: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/></svg>");
+    --i-timer: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/></svg>");
+    --i-trend-up: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 7 13.5 15.5 8.5 10.5 2 17'/><polyline points='16 7 22 7 22 13'/></svg>");
+}
+
+body:not(.chz-no-capsules) {
+    /* == 3. CAPSULE BASE ==
+       One shell for Dataview inline fields, Tasks emoji-format spans and the Tasks
+       edit/postpone buttons. Per-element hooks (set by the field map or the
+       per-kind rules below, never here):
+         --cap-tone                        accent hue for fill, text, border and icon
+         --cap-fill / --cap-fg / --cap-border   hard colour overrides
+         --cap-icon + --cap-icon-display: block   show an icon
+         --cap-icon-color                  icon colour override
+         --cap-key: none                   hide the Dataview key
+         --cap-prefix / --cap-unit         text before / after the value
+         --cap-font-size                   font-size override (0 hides raw text) */
+
+    :is(.markdown-rendered, .markdown-source-view) span.dataview.inline-field,
+    .task-due,
+    .task-scheduled,
+    .task-start,
+    .task-created,
+    .task-done,
+    .task-cancelled,
+    .task-recurring,
+    .task-priority,
+    .task-on-completion,
+    .task-onCompletion,
+    .task-id,
+    .task-blocked-by,
+    .task-depends-on,
+    .task-dependsOn,
+    a.tasks-edit,
+    a.tasks-postpone {
+        --c-neutral-fill: var(
+            --capsule-fill,
+            color-mix(
+                in srgb,
+                var(--role-on-surface) var(--capsule-neutral-fill-mix),
+                var(--background-primary)
+            )
+        );
+        --c-neutral-border: var(
+            --capsule-border,
+            color-mix(
+                in srgb,
+                var(--role-on-surface) var(--capsule-neutral-border-mix),
+                var(--background-primary)
+            )
+        );
+        --c-neutral-fg: var(--capsule-foreground, var(--role-on-surface));
+
+        --c-fill: var(
+            --cap-fill,
+            color-mix(
+                in srgb,
+                var(--cap-tone, var(--c-neutral-fill)) var(--tone-fill-mix),
+                var(--c-neutral-fill)
+            )
+        );
+        --c-fg: var(
+            --cap-fg,
+            color-mix(
+                in srgb,
+                var(--cap-tone, var(--c-neutral-fg)) var(--tone-fg-mix),
+                var(--c-neutral-fg)
+            )
+        );
+        --c-border: var(
+            --cap-border,
+            color-mix(
+                in srgb,
+                var(--cap-tone, var(--c-neutral-border)) var(--tone-border-mix),
+                var(--c-neutral-border)
+            )
+        );
+
+        box-sizing: border-box;
+        height: var(--capsule-height);
+        translate: 0 calc(-1 * var(--capsule-lift));
+        white-space: nowrap;
+        font-family: var(--font-monospace);
+        font-size: var(--cap-font-size, var(--capsule-font-size));
+        font-weight: var(--capsule-font-weight);
+        font-synthesis: none;
+        font-variant-numeric: tabular-nums;
+        color: var(--c-fg);
+        background-color: color-mix(
+            in srgb,
+            var(--c-fill) calc(var(--capsule-opacity) * 100%),
+            transparent
+        );
+        border: var(--capsule-border-width) solid var(--c-border);
+        border-radius: var(--capsule-radius);
+        box-shadow: inset 0 0 0 100vmax transparent;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: box-shadow var(--anim-duration-fast) var(--anim-motion-smooth);
+        }
+
+        /* Icon slot: a Lucide SVG used as a mask, painted in the icon colour.
+           Hidden unless the element sets --cap-icon-display: block. */
+        &::before {
+            content: "";
+            display: var(--cap-icon-display, none);
+            width: var(--capsule-icon-size);
+            height: var(--capsule-icon-size);
+            background-color: var(
+                --cap-icon-color,
+                var(--cap-tone, var(--capsule-icon-color, var(--role-on-surface-variant)))
+            );
+            mask: var(--cap-icon) center / contain no-repeat;
+        }
+
+        &:hover {
+            box-shadow: inset 0 0 0 100vmax
+                color-mix(in srgb, var(--c-fg) var(--capsule-hover-mix), transparent);
+        }
+    }
+
+    /* == 4. PER-KIND LAYOUT ==
+       These rules set layout only; the shell above owns every paint property, so
+       there is no specificity contest between the two. */
+
+    /* -- Dataview inline fields (flex row: icon, key, value) -- */
+
+    :is(.markdown-rendered, .markdown-source-view) span.dataview.inline-field {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--capsule-gap);
+        max-width: 100%;
+        padding: 0 var(--capsule-padding);
+        vertical-align: middle;
+        line-height: 1;
+
+        &::before {
+            flex: none;
+        }
+
+        & > .dataview.inline-field-key {
+            display: var(--cap-key, inline);
+            margin: 0;
+            padding: 0;
+            background: none;
+            font: inherit;
+            color: color-mix(in srgb, var(--c-fg) 70%, transparent);
+        }
+
+        & > :is(.dataview.inline-field-value, .dataview.inline-field-standalone-value) {
+            min-width: 0;
+            /* Vertical padding offset by negative margin keeps descenders from
+               being clipped by overflow: hidden without changing the layout. */
+            margin: -0.25em 0;
+            padding: 0.25em 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: none;
+            font: inherit;
+            color: inherit;
+
+            &::before {
+                content: var(--cap-prefix, none);
+                margin-right: 0.3em;
+                opacity: 0.72;
+            }
+
+            &::after {
+                content: var(--cap-unit, none);
+                margin-left: 0.25em;
+                opacity: 0.72;
+            }
+        }
+
+        & a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Optical vertical centring: trim the text box to cap height. */
+        @supports (text-box: trim-both cap alphabetic) and (margin: 1cap) {
+            --cap-offset: calc(
+                (var(--capsule-height) - 2 * var(--capsule-border-width) - 1cap) / 2
+            );
+            align-items: baseline;
+            vertical-align: baseline;
+
+            &::before {
+                align-self: center;
+            }
+
+            & > :is(
+                .dataview.inline-field-key,
+                .dataview.inline-field-value,
+                .dataview.inline-field-standalone-value
+            ) {
+                text-box: trim-both cap alphabetic;
+                margin-block: calc(var(--cap-offset) - 0.15em) -0.25em;
+                padding-block: 0.15em 0.25em;
+            }
+        }
+    }
+
+    /* -- Tasks plugin, emoji format (icon sits in the left padding) -- */
+
+    :is(
+        .task-due,
+        .task-scheduled,
+        .task-start,
+        .task-created,
+        .task-done,
+        .task-cancelled,
+        .task-recurring,
+        .task-priority,
+        .task-on-completion,
+        .task-onCompletion,
+        .task-id,
+        .task-blocked-by,
+        .task-depends-on,
+        .task-dependsOn
+    ) {
+        position: relative;
+        display: inline-block;
+        margin-left: var(--capsule-gap);
+        /* -1ch cancels the space after the hidden emoji */
+        padding: 0 var(--capsule-padding) 0
+            calc(var(--capsule-padding) + var(--capsule-icon-size) + var(--capsule-gap) - 1ch);
+        line-height: calc(var(--capsule-height) - 2 * var(--capsule-border-width));
+        vertical-align: middle;
+
+        /* Hide the leading emoji; the icon replaces it. */
+        &::first-letter {
+            font-size: 0;
+        }
+
+        &::before {
+            position: absolute;
+            left: var(--capsule-padding);
+            top: 50%;
+            translate: 0 -50%;
+        }
+    }
+
+    /* Priority has no text after the emoji: keep the capsule symmetric. It always
+       has an icon, so it opts in here rather than in the field map. */
+    .task-priority {
+        --cap-icon-display: block;
+        padding-left: calc(var(--capsule-padding) + var(--capsule-icon-size));
+    }
+
+    /* -- Tasks plugin edit / postpone buttons: ghost icon capsules -- */
+
+    a.tasks-edit,
+    a.tasks-postpone {
+        --cap-fill: transparent;
+        --cap-fg: var(--role-on-surface-variant);
+        --cap-font-size: 0; /* hides the raw emoji; the icon replaces it */
+        --cap-icon-display: block;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--capsule-height);
+        margin-left: var(--capsule-gap);
+        vertical-align: middle;
+    }
+
+    a.tasks-edit {
+        --cap-icon: var(--i-square-pen);
+    }
+
+    a.tasks-postpone {
+        --cap-icon: var(--i-fast-forward);
+    }
+
+    /* == 5. FIELD MAP ==
+       Unlisted fields render as a neutral key/value capsule. Dataview matching is
+       case-insensitive; suffix rules ($=) also catch prefixed names (energy-kcal,
+       weight-kg). No two Dataview rules below can match the same key, so source
+       order does not matter. Selectors are `:has(> [data-dv-key])` on the capsule.
+       Tasks span classes ride along where the meaning is identical (those
+       selectors ignore --cap-key, which only Dataview fields use). */
+
+    /* -- Task fields: Tasks emoji format and Dataview format -- */
+
+    .task-due,
+    .dataview.inline-field:has(> [data-dv-key="due" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-calendar);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-scheduled,
+    .dataview.inline-field:has(> [data-dv-key="scheduled" i]) {
+        --cap-tone: var(--tone-orange);
+        --cap-icon: var(--i-hourglass);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-start,
+    .dataview.inline-field:has(> [data-dv-key="start" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-plane-takeoff);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-created,
+    .dataview.inline-field:has(> [data-dv-key="created" i]) {
+        --cap-icon: var(--i-plus);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-done,
+    .dataview.inline-field:has(> [data-dv-key="completion" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-circle-check);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-cancelled,
+    .dataview.inline-field:has(> [data-dv-key="cancelled" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-circle-x);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-recurring,
+    .dataview.inline-field:has(> [data-dv-key="repeat" i]) {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-repeat);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-on-completion,
+    .task-onCompletion,
+    .dataview.inline-field:has(> [data-dv-key="onCompletion" i]) {
+        --cap-icon: var(--i-flag);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-id,
+    .dataview.inline-field:has(> [data-dv-key="id" i]) {
+        --cap-icon: var(--i-hash);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .task-blocked-by,
+    .task-depends-on,
+    .task-dependsOn,
+    .dataview.inline-field:has(> [data-dv-key="dependsOn" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-ban);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* Tasks priority levels (emoji format only; icon display set in section 4) */
+    .task-priority[data-task-priority="highest"] {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-chevrons-up);
+    }
+    .task-priority[data-task-priority="high"] {
+        --cap-tone: var(--tone-orange);
+        --cap-icon: var(--i-chevron-up);
+    }
+    .task-priority[data-task-priority="medium"] {
+        --cap-tone: var(--tone-yellow);
+        --cap-icon: var(--i-equal);
+    }
+    .task-priority[data-task-priority="low"] {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-chevron-down);
+    }
+    .task-priority[data-task-priority="lowest"] {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-chevrons-down);
+    }
+
+    /* Dataview-format priority (single value, no levels) */
+    .dataview.inline-field:has(> [data-dv-key="priority" i]) {
+        --cap-tone: var(--tone-yellow);
+        --cap-icon: var(--i-chevrons-up);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Time (meta tier) -- */
+
+    .dataview.inline-field:has(> [data-dv-key="time" i]) {
+        --cap-fill: transparent;
+        --cap-fg: var(--role-on-surface-variant);
+        --cap-icon: var(--i-clock);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="completed" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-check);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Liquids and food -- */
+
+    .dataview.inline-field:has(> [data-dv-key="serving-ml" i]) {
+        --cap-tone: var(--tone-blue);
+        --cap-icon: var(--i-drop);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "ml";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="serving-g" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-fork-knife);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "g";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="serving" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-fork-knife);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-prefix: "×";
+    }
+
+    /* -- Meds -- */
+
+    .dataview.inline-field:has(> [data-dv-key="serving-tablets" i]) {
+        --cap-tone: var(--tone-pink);
+        --cap-icon: var(--i-pill);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "tabs";
+    }
+
+    .dataview.inline-field:has(
+            > :is([data-dv-key$="-sulfate-mg" i], [data-dv-key$="-dimesilate-mg" i])
+        ) {
+        --cap-tone: var(--tone-pink);
+        --cap-icon: var(--i-pill);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "mg";
+    }
+
+    /* -- Vices -- */
+
+    .dataview.inline-field:has(> [data-dv-key="caffeine-mg" i]) {
+        --cap-tone: var(--tone-orange);
+        --cap-icon: var(--i-lightning);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "mg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="nicotine-mg" i]) {
+        --cap-tone: var(--tone-cyan);
+        --cap-icon: var(--i-cigarette);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "mg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="marijuana-g" i]) {
+        --cap-tone: var(--tone-green);
+        --cap-icon: var(--i-leaf);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "g";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="alcohol-g" i]) {
+        --cap-tone: var(--tone-purple);
+        --cap-icon: var(--i-martini);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "g";
+    }
+
+    /* -- Rating (1 to 7) -- */
+
+    .dataview.inline-field:has(> [data-dv-key="rating-internal" i]) {
+        --cap-tone: var(--tone-yellow);
+        --cap-icon: var(--i-star);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "/7";
+    }
+
+    /* -- Energy -- */
+
+    .dataview.inline-field:has(> [data-dv-key$="-kcal" i]) {
+        --cap-tone: var(--tone-red);
+        --cap-icon: var(--i-fire);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "kcal";
+    }
+
+    /* -- Exercise name (subject tier) -- */
+
+    .dataview.inline-field:has(> [data-dv-key="exercise" i]) {
+        --cap-fill: var(--role-primary);
+        --cap-fg: var(--role-on-primary);
+        --cap-border: transparent;
+        --cap-icon-color: var(--role-on-primary);
+        --cap-icon: var(--i-barbell);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Workout metrics -- */
+
+    .dataview.inline-field:has(> [data-dv-key$="time-spent" i]) {
+        --cap-icon: var(--i-timer);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="-km" i]) {
+        --cap-icon: var(--i-map-pin);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "km";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="-kmh" i]) {
+        --cap-icon: var(--i-gauge);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "km/h";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="incline" i]) {
+        --cap-icon: var(--i-trend-up);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="terrain" i]) {
+        --cap-icon: var(--i-mountains);
+        --cap-icon-display: block;
+        --cap-key: none;
+    }
+
+    /* -- Strength metrics -- */
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-sets" i]) {
+        --cap-icon: var(--i-stack);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "sets";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="reps" i]) {
+        --cap-icon: var(--i-repeat);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "reps";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-reps-avg" i]) {
+        --cap-icon: var(--i-repeat);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-prefix: "avg";
+        --cap-unit: "reps";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="-kg" i]) {
+        --cap-icon: var(--i-scales);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-unit: "kg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-weight-avg" i]) {
+        --cap-icon: var(--i-scales);
+        --cap-icon-display: block;
+        --cap-key: none;
+        --cap-prefix: "avg";
+        --cap-unit: "kg";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key$="rir" i]) {
+        --cap-key: none;
+        --cap-prefix: "RiR";
+    }
+
+    .dataview.inline-field:has(> [data-dv-key="exercise-rir-avg" i]) {
+        --cap-key: none;
+        --cap-prefix: "avg RiR";
+    }
+
+    /* == 6. CAPSULE GROUPS (opt-in) ==
+       Add `cssclasses: capsule-groups` to a note to fuse adjacent fields into one
+       segmented capsule. A link, tag or <br> between fields breaks the run.
+       .cm-widgetBuffer is the spacer Live Preview inserts between widgets. */
+
+    :is(.markdown-rendered, .markdown-source-view).capsule-groups
+        span.dataview.inline-field {
+        /* Followed by another field: square off the right edge. */
+        &:has(
+            + span.dataview.inline-field,
+            + .cm-widgetBuffer + span.dataview.inline-field
+        ) {
+            border-right-width: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        /* Preceded by another field: pull in and square off the left edge. */
+        & + span.dataview.inline-field,
+        & + .cm-widgetBuffer + span.dataview.inline-field {
+            margin-left: var(--capsule-group-pull);
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+
+    /* == 7. TAGS ON FIELD LINES ==
+       Tags sharing a line with an inline field match the ghost (meta) capsule. */
+
+    :is(p, li):has(> span.dataview.inline-field) > a.tag,
+    .markdown-source-view .cm-line:has(span.dataview.inline-field) .cm-hashtag {
+        --tag-size: var(--capsule-font-size);
+        --tag-weight: var(--capsule-font-weight);
+        --tag-radius: var(--capsule-radius);
+        --tag-padding-x: var(--capsule-padding);
+        --tag-border-width: var(--capsule-border-width);
+        --tag-color: var(--role-on-surface-variant);
+        --tag-color-hover: var(--role-on-surface);
+        --tag-background: transparent;
+        --tag-background-hover: color-mix(
+            in srgb,
+            var(--role-on-surface-variant) var(--capsule-hover-mix),
+            transparent
+        );
+        --tag-border-color: color-mix(
+            in srgb,
+            var(--role-on-surface) var(--capsule-neutral-border-mix),
+            var(--background-primary)
+        );
+        --tag-border-color-hover: var(--tag-border-color);
+        --tag-decoration: none;
+        --tag-decoration-hover: none;
+
+        display: inline-block;
+        box-sizing: border-box;
+        height: var(--capsule-height);
+        padding-block: 0;
+        line-height: calc(var(--capsule-height) - 2 * var(--capsule-border-width));
+        font-family: var(--font-monospace);
+        font-size: var(--capsule-font-size);
+        font-weight: var(--capsule-font-weight);
+        font-synthesis: none;
+        white-space: nowrap;
+        vertical-align: middle;
+        translate: 0 calc(-1 * var(--capsule-lift));
+
+        @supports (text-box: trim-both cap alphabetic) and (margin: 1cap) {
+            line-height: 1;
+            vertical-align: baseline;
+            text-box: trim-both cap alphabetic;
+            padding-block: calc(
+                (var(--capsule-height) - 2 * var(--capsule-border-width) - 1cap) / 2
+            );
+        }
+    }
+}
+
+/* Screenplay (Fountain Editor), by Emmanuel Menon, MIT */
+
+/* ============================================================
+   1. FOUNTAIN EDITOR: font, line widths, casing
+   Needs the Fountain Editor plugin and a note marked as fountain.
+   https://obsidian-fountain-editor.chuangcaleb.com/references/css-tokens/
+
+   The plugin sets its tokens on .markdown-source-view.fountain, so a value
+   set on body can never reach them. This rule is more specific and maps the
+   Style Manager settings onto the plugin's own tokens. The ch unit keeps the
+   layout consistent with industry-standard screenplay PDFs.
+   ============================================================ */
+
+body:not(.chz-no-screenplay) .markdown-source-view.fountain {
+  --fountain-font-family: var(--screenplay-font, "Courier Screenplay", "Courier Prime", "Courier New", "Courier", monospace);
+  --fountain-line-width: var(--screenplay-line-width, 60ch);
+  --fountain-character-line-width: var(--screenplay-character-width, 16ch);
+  --fountain-dialogue-line-width: var(--screenplay-dialogue-width, 38ch);
+  --fountain-parenthetical-line-width: var(--screenplay-parenthetical-width, 29ch);
+}
+
+body:not(.chz-no-screenplay) :is(.cm-fountain-scene-heading, .cm-fountain-character) {
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   2. FORMAT HELPER (toggle: h-syntax)
+   Labels the element type of the active line. Every rule starts with
+   body.h-syntax:not(.chz-no-screenplay), so nothing is matched while the toggle is off.
+   ============================================================ */
+
+body.h-syntax:not(.chz-no-screenplay) .cm-line.cm-active[class*="cm-fountain-"]::before {
+  content: var(--sp-label);
+  background-color: var(--sp-label-bg);
+  position: absolute;
+  margin-left: -110px;
+  padding: 2px 4px;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+  color: var(--background-primary);
+  font-family: var(--font-default);
+  font-size: 11px;
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+}
+
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-scene-heading { --sp-label: "Scene Heading"; --sp-label-bg: var(--color-blue); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-action        { --sp-label: "Action Line";   --sp-label-bg: var(--color-green); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-character     { --sp-label: "Character";     --sp-label-bg: var(--color-orange); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-dialogue      { --sp-label: "Dialogue";      --sp-label-bg: var(--color-cyan); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-parenthetical { --sp-label: "Parenthetical"; --sp-label-bg: var(--color-yellow); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-page-break    { --sp-label: "Page Break";    --sp-label-bg: var(--color-pink); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-synopsis      { --sp-label: "Synopsis";      --sp-label-bg: var(--color-cyan); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-lyrics        { --sp-label: "Lyrics";        --sp-label-bg: var(--color-pink); }
+body.h-syntax:not(.chz-no-screenplay) .cm-fountain-section       { --sp-label: "Section";       --sp-label-bg: var(--color-purple); }
+
+/* ============================================================
+   3. READING VIEW AND PDF EXPORT
+   Styles the .screenplay markup that a Fountain renderer outputs
+   (fountain-js style: .dialogue, h4 characters, h3 scene headings,
+   h2 transitions). Fountain Editor does not render in reading view, so
+   this section only takes effect when another plugin does. Delete the
+   whole section if you do not use one.
+   ============================================================ */
+
+body:not(.chz-no-screenplay) {
+    .screenplay {
+      --sp-font: var(--screenplay-font, "Courier Screenplay", "Courier Prime", "Courier New", "Courier", monospace);
+      --sp-bold: 600;
+      --sp-italic: italic;
+      --font-text: var(--sp-font);
+      --font-monospace: var(--sp-font);
+      --h2-font: var(--sp-font);
+      --h3-font: var(--sp-font);
+      --h4-font: var(--sp-font);
+      font-family: var(--sp-font);
+      font-size: 12pt;
+      line-height: 1.25;
+      text-align: left;
+      width: 63ch;
+      min-width: 63ch;
+      max-width: 63ch;
+      margin: 0 auto;
+      padding: 0;
+      overflow: auto;
+    }
+
+    /* "Strip special styling" works by flipping these two variables */
+    &.strip-all .screenplay {
+      --sp-bold: normal;
+      --sp-italic: normal;
+    }
+
+    .screenplay > * { text-indent: 0 !important; }
+    .screenplay > br { clear: both; }
+    .screenplay > div.action p { margin-top: 1em; }
+
+    /* scene headings */
+    .screenplay > h3 {
+      padding: 0 !important;
+      color: var(--h1-color) !important;
+      font-size: inherit !important;
+      font-weight: var(--sp-bold) !important;
+      text-align: left !important;
+      text-transform: uppercase;
+    }
+
+    /* transitions */
+    .screenplay > h2 {
+      padding: 0 !important;
+      color: var(--h3-color) !important;
+      font-size: inherit !important;
+      font-weight: var(--sp-bold) !important;
+      text-align: right !important;
+      text-transform: uppercase;
+    }
+
+    /* character names */
+    .screenplay .dialogue h4 {
+      width: fit-content;
+      margin: 0 !important;
+      padding: 0.1in 0 0 2.5in !important;
+      color: var(--h2-color);
+      font-size: inherit !important;
+      font-weight: var(--sp-bold) !important;
+      text-align: left;
+      text-transform: uppercase;
+      break-after: avoid-page !important;
+    }
+
+    /* dialogue, parentheticals, and keeping a speech on one page */
+    .screenplay .dialogue { break-inside: avoid; }
+
+    .screenplay .dialogue > p {
+      width: calc(100% - 2.3in) !important;
+      max-width: calc(100% - 2.3in) !important;
+      margin: 0 0 0 1.5in !important;
+      padding: 0 !important;
+      text-align: left;
+      break-before: avoid-page !important;
+    }
+
+    .screenplay .dialogue > .parenthetical {
+      margin: 0 0 0 1.91in !important;
+      padding: 0 !important;
+      font-style: var(--sp-italic);
+      text-align: left;
+    }
+
+    /* dual dialogue (declared after the rules above so it wins) */
+    .screenplay .dual-dialogue {
+      display: flex;
+      gap: 0.5in;
+      margin-top: 1em;
+    }
+    .screenplay .dual-dialogue h4 {
+      margin-left: 1.1in !important;
+      padding: 0 !important;
+    }
+
+    /* centered text, sections, underline */
+    .screenplay p.centered { text-align: center; padding-left: 2.5in; }
+    .screenplay p.section {
+      margin: 0 !important;
+      padding-left: 2.5in;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .screenplay .underline { font-weight: var(--sp-bold); }
+
+    /* synopses: a speech-bubble marker that expands on hover */
+    .screenplay p.synopsis { visibility: hidden; margin: 0; padding: 0; }
+    .screenplay p.synopsis:not(:hover)::before { visibility: visible; content: "💬"; }
+    .screenplay p.synopsis:hover {
+      visibility: visible;
+      margin-left: 198px;
+      padding: 0.2em 10px;
+      background: var(--background-secondary);
+      border: 1px solid var(--background-modifier-border);
+      border-radius: var(--radius-s);
+      box-shadow: var(--shadow-s);
+      color: var(--text-normal);
+      font-family: var(--font-monospace);
+      font-size: calc(var(--font-ui-small) + 1px);
+      line-height: 1.5;
+    }
+
+    /* toggles */
+    &.hide-sections .screenplay p.section,
+    &.hide-synopsis .screenplay p.synopsis { display: none; }
+}
+
+/* PDF export. Everything is scoped to .screenplay so exporting an
+   ordinary note is not affected. */
+@media print {
+  @page {
+    size: letter;
+    margin: 1in 0.5in 1in 1.5in;
+  }
+
+  body:not(.chz-no-screenplay) {
+      .markdown-preview-view:has(.screenplay) { --file-line-width: 100% !important; }
+
+      .screenplay,
+      .screenplay * { line-height: 1 !important; }
+
+      .screenplay h3 { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+
+      .screenplay p {
+        width: 61ch !important;
+        min-width: 61ch !important;
+        max-width: 61ch !important;
+        margin-bottom: 0 !important;
+      }
+
+      .screenplay .dialogue p {
+        width: calc(100% - 2.5in) !important;
+        min-width: calc(100% - 2.5in) !important;
+        max-width: calc(100% - 2.5in) !important;
+        white-space: initial;
+      }
+
+      /* page breaks; the synopsis marker should not print */
+      .screenplay hr { break-after: page; visibility: hidden; }
+      .screenplay p.synopsis { display: none; }
+
+      /* "Export only" strips special styling here, "Everywhere" does it above */
+      &.strip-export .screenplay {
+        --sp-bold: normal;
+        --sp-italic: normal;
+      }
+  }
+}
+
+/* @settings
+
+name: Screenplay
+id: screenplay-settings
+settings:
+    -
+        id: fountain-editor-heading
+        title: Fountain Editor
+        type: heading
+        level: 1
+    -
+        id: screenplay-font
+        title: Font
+        description: Used in the editor, the reading view and PDF export. Courier fonts export best, and a comma-separated list gives fallbacks.
+        type: variable-text
+        default: '"Courier Screenplay", "Courier Prime", "Courier New", "Courier", monospace'
+    -
+        id: screenplay-line-width
+        title: Action line width
+        description: Also sets the left and right margins of the page.
+        type: variable-number-slider
+        default: 60
+        min: 40
+        max: 80
+        step: 1
+        format: ch
+    -
+        id: screenplay-character-width
+        title: Character line width
+        type: variable-number-slider
+        default: 16
+        min: 8
+        max: 40
+        step: 1
+        format: ch
+    -
+        id: screenplay-dialogue-width
+        title: Dialogue line width
+        type: variable-number-slider
+        default: 38
+        min: 20
+        max: 60
+        step: 1
+        format: ch
+    -
+        id: screenplay-parenthetical-width
+        title: Parenthetical line width
+        type: variable-number-slider
+        default: 29
+        min: 15
+        max: 50
+        step: 1
+        format: ch
+    -
+        id: h-syntax
+        title: Format helper
+        description: Shows the element type of the active line, for example Scene Heading.
+        type: class-toggle
+        default: false
+    -
+        id: reading-pdf-heading
+        title: Reading view and PDF
+        type: heading
+        level: 1
+    -
+        id: strip-styling
+        title: Strip special styling
+        description: Scene headings, character names and underlines are bold and parentheticals are italic, which is not standard in a screenplay. Choose where to remove that, or leave it blank to keep it everywhere.
+        type: class-select
+        allowEmpty: true
+        default: strip-export
+        options:
+            -
+                label: Export only
+                value: strip-export
+            -
+                label: Everywhere
+                value: strip-all
+    -
+        id: hide-synopsis
+        title: Hide synopses
+        description: Hides synopsis lines, the ones that start with an equals sign.
+        type: class-toggle
+        default: false
+    -
+        id: hide-sections
+        title: Hide sections
+        description: Hides section lines, the markdown headings inside a fountain file.
+        type: class-toggle
+        default: false
+*/
+
+/* Properties use the monospace (code) font */
+.metadata-container {
+    --font-interface: var(--font-monospace);
+    font-family: var(--font-monospace);
+}
+.metadata-container :is(input, button, textarea, .metadata-input-longtext, .multi-select-input) {
+    font-family: var(--font-monospace);
+}
+
+/* Hide every scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+

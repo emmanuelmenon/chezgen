@@ -19,6 +19,6 @@
 {{- end }}
 
 /* SECTION: INTEGRATED SNIPPETS (.chezmoitemplates/obsidian) */
-{{- range list "typography" "callouts" "heading-icons" "capsules" "screenplay" "properties" "scrollbars" }}
+{{- range list "typography" "callouts" "heading-icons" "capsules" "screenplay" "properties" "scrollbars" "heading-times" }}
 {{ includeTemplate (joinPath $root "snippets" (printf "%s.css" .)) $ctx }}
 {{- end }}

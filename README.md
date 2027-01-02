@@ -20,6 +20,10 @@ Known limits, which come from CSS alone:
 - “Colour per H1 section” and “Top level only” count the H1s Obsidian has rendered, so colours can shift while scrolling a long note.
 - Long folder lists, in the file explorer or Notebook Navigator, can shift colour while scrolling for the same reason. Notebook Navigator’s own rainbow colours don’t have this limit and take priority over the theme.
 
+## Short heading times
+
+For Advanced Metadata Cache. `scripts/short-heading-times.js` turns the “observed: created … ago” line into icons with short values. Copy it into your vault, add it to a QuickAdd macro as a user script, and set that macro to run on startup. It expects English time strings; anything else is shown unchanged. A plugin update that changes the line’s markup would leave the original text in place or need the script updated.
+
 ## Accessibility
 
 The defaults aim at WCAG 2.1 AA for text: limited lightness for coloured, muted and faint text, line height of at least 1.5, a 66-character line, and underlined links (dashed when unresolved). Backgrounds or colours you pick yourself are not checked.

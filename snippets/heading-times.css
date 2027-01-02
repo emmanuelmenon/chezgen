@@ -1,21 +1,29 @@
 /* Advanced Metadata Cache heading times, shortened by scripts/short-heading-times.js */
 .advanced-metadata-cache-heading-times details {
     color: var(--text-muted);
+    font-size: var(--font-ui-smaller);
 }
 .advanced-metadata-cache-heading-times .advanced-metadata-cache-heading-times-summary.chz-obs {
     display: flex;
-    gap: {{ .t.space.s }}px;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: {{ .t.space.s }}px;
+    row-gap: {{ index .t.space "3xs" }}px;
+    font-variant-numeric: tabular-nums;
     &::before { content: none; }
 
     & .chz-obs-item {
         display: inline-flex;
         align-items: center;
         gap: {{ index .t.space "3xs" }}px;
+        white-space: nowrap;
 
         &::before {
             content: "";
             width: 1em;
             height: 1em;
+            flex: none;
+            opacity: 0.7;
             background-color: currentColor;
             -webkit-mask: var(--chz-obs-icon) center / contain no-repeat;
             mask: var(--chz-obs-icon) center / contain no-repeat;
